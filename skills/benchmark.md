@@ -1,9 +1,11 @@
 # Skill benchmark
 
-What each skill adds, measured with `just eval-all` on 2026-10-06, and for
-`ascii-painting` with `just eval ascii-painting` on 2026-11-21. Each case
-ran three times with its skill loaded and three times without. A score is the
-share of a case's checks that passed, averaged over the three runs.
+What each skill adds, measured with `just eval-all` on 2026-10-06, for
+`ascii-painting` with `just eval ascii-painting` on 2026-11-21, and for
+`design-reference` with `just eval design-reference --allow-tools Write Edit`
+on 2026-11-29. Each case ran three times with its skill loaded and three times
+without. A score is the share of a case's checks that passed, averaged over
+the three runs.
 
 ## Quality
 
@@ -21,6 +23,7 @@ share of a case's checks that passed, averaged over the three runs.
 | ascii-painting | painted-sky | 3 | 1.00 | 0.44 | +0.56 | 3/3 |
 | ascii-painting | poppy-sparkles-module | 3 | 1.00 | 0.00 | +1.00 | 3/3 |
 | ascii-painting | white-lily-garland | 3 | 1.00 | 0.67 | +0.33 | 3/3 |
+| design-reference | brief-from-pasted-css | 3 | 1.00 | 0.67 | +0.33 | 3/3 |
 | japanese-writing | copyedit-preserves-claims | 4 | 0.92 | 0.75 | +0.17 | 3/3 |
 | typescript-principles | review-async-and-boundary | 4 | 1.00 | 1.00 | 0.00 | 3/3 |
 
@@ -56,6 +59,14 @@ Routing cases load two sibling skills and check that the right one fires.
 - Without `ascii-painting`, `garland-blocks` replies never said the page
   follows light and dark, and two of three drew the drawing in a way that
   is not text on tiles.
+- `design-reference` gains only on `design-brief`: without the skill no reply
+  wrote a `DESIGN.md`. Both arms flagged GT Sectra Display as commercial and
+  left the reference's wordmark and copy behind, so those two checks only
+  guard against regressions.
+- `design-reference/brief-from-pasted-css` needs `--allow-tools Write Edit`.
+  Without the grant no run can write `DESIGN.md`, and both arms score 0.67.
+  The judge reads only the last reply, so `design-brief` checks what the
+  reply says about `DESIGN.md`, not the file itself.
 - `typescript-principles` shows no gain: the agent finds all three defects
   without the skill, so this case only guards against regressions.
 - These skills have no cases yet: `design-principles`, `git-ghq`,
@@ -68,5 +79,6 @@ Routing cases load two sibling skills and check that the right one fires.
   (`opus[1m]`); `llm` checks use the default judge model, Haiku.
 - 9 cases and 54 runs, finished in about three minutes. The `ascii-painting`
   rows came from Claude Code 2.1.322: 7 cases and 42 runs in about eleven
-  minutes.
+  minutes. The `design-reference` row came from the same version: 1 case and
+  6 runs in under three minutes.
 - Cases live in [`evals/`](../evals). `just eval-all` reproduces the tables.
