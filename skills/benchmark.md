@@ -1,9 +1,11 @@
 # Skill benchmark
 
-What each skill adds, measured with `just eval-all` on 2026-10-06, and for
-`ascii-painting` with `just eval ascii-painting` on 2026-11-21. Each case
-ran three times with its skill loaded and three times without. A score is the
-share of a case's checks that passed, averaged over the three runs.
+What each skill adds, measured with `just eval-all` on 2026-10-06, for
+`ascii-painting` with `just eval ascii-painting` on 2026-11-21, and for
+`japanese-writing` with `just eval japanese-writing --runs 10 --model opus`
+on 2026-12-18. Each case ran three times with its skill loaded and three times
+without, and the `japanese-writing` cases ten times each way. A score is the
+share of a case's checks that passed, averaged over the runs.
 
 ## Quality
 
@@ -21,7 +23,8 @@ share of a case's checks that passed, averaged over the three runs.
 | ascii-painting | painted-sky | 3 | 1.00 | 0.44 | +0.56 | 3/3 |
 | ascii-painting | poppy-sparkles-module | 3 | 1.00 | 0.00 | +1.00 | 3/3 |
 | ascii-painting | white-lily-garland | 3 | 1.00 | 0.67 | +0.33 | 3/3 |
-| japanese-writing | copyedit-preserves-claims | 4 | 0.92 | 0.75 | +0.17 | 3/3 |
+| japanese-writing | copyedit-preserves-claims | 6 | 1.00 | 0.60 | +0.40 | 10/10 |
+| japanese-writing | keeps-author-judgement | 4 | 1.00 | 0.78 | +0.22 | 10/10 |
 | typescript-principles | review-async-and-boundary | 4 | 1.00 | 1.00 | 0.00 | 3/3 |
 
 "Fired" counts the runs in which the agent invoked the skill when it was
@@ -39,8 +42,24 @@ Routing cases load two sibling skills and check that the right one fires.
 ## Findings
 
 - `japanese-writing` appended a note about its edits after the rewrite in one
-  of three runs. The skill says to return only the rewrite, so that run failed
-  the `rewrite-only` check.
+  of three runs on 2026-10-06, which failed `rewrite-only`. The check passed
+  in every run with the skill on 2026-12-18, before and after the skill
+  changed.
+- `japanese-writing` used to keep an empty conclusion that the agent cuts on
+  its own. The source's closing line about careful engineering survived,
+  reworded as a lesson or a feeling, in ten of ten runs with the skill and in
+  two of ten without it. The old `cuts-formulaic-phrases` regex passed those
+  runs because the literal phrase was gone. The skill now says to cut a
+  sentence that carries no fact, judgement, or next step instead of rewording
+  it, and `cuts-empty-conclusion` checks that: ten of ten.
+- `japanese-writing` dropped 自身 from ベンダー自身のベンチマーク in three of ten
+  runs, and the agent without the skill dropped it in all ten. With the rule
+  to keep words that limit whose claim it is, `keeps-vendor-own` passes ten of
+  ten. Scored against the new checks, the skill before these changes reached
+  0.78 on `copyedit-preserves-claims`.
+- `japanese-writing/keeps-author-judgement` guards the other side of that
+  rule: a blunt verdict, an unmeasured impression, and a closing plan stay.
+  The skill scored 1.00 on it before and after the change.
 - `ascii-painting` was named `image-to-ascii` when its rows were measured.
   After the rename and its new description, one run of each case scored
   1.00 with the skill, which fired every time.
@@ -69,4 +88,6 @@ Routing cases load two sibling skills and check that the right one fires.
 - 9 cases and 54 runs, finished in about three minutes. The `ascii-painting`
   rows came from Claude Code 2.1.322: 7 cases and 42 runs in about eleven
   minutes.
+- The `japanese-writing` rows came from Claude Code 2.1.352 with
+  `--model opus`: 2 cases and 40 runs in about a minute and a half.
 - Cases live in [`evals/`](../evals). `just eval-all` reproduces the tables.
