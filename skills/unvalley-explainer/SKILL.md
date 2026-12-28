@@ -6,10 +6,10 @@ description: Explain any document or concept as one self-contained HTML page in 
 # unvalley explainer
 
 Turn a document or a concept into one HTML file that explains it, set the way
-unvalley.me sets an article. The look is already made: `assets/page.css` holds
-the site's type, colours and parts, and `scripts/build.mts` puts it, the font
-and your content into a file that opens anywhere. Your work is the
-explanation: what to say, in which order, and what to draw.
+unvalley.me sets an article. The look is already made: `assets/page.html` is
+an empty page with the site's type, colours and parts in its own `<style>`,
+and it opens anywhere. Copy it and fill it in. Your work is the explanation:
+what to say, in which order, and what to draw.
 
 ## 1. Understand it first
 
@@ -70,9 +70,8 @@ goes.
 ## 3. Write the content
 
 Read [references/parts.md](references/parts.md) for the markup, and
-[assets/example.html](assets/example.html) for a whole page. Write one content
-file: the `<header>`, the body, and last the experiment's script. No
-`<html>`, `<head>` or stylesheet; the build adds them.
+[assets/example.html](assets/example.html) for the whole content of a page:
+the `<header>`, the body, and last the experiment's script.
 
 The text carries the explanation, so:
 
@@ -87,18 +86,26 @@ The text carries the explanation, so:
   for. Never call ink black or white, since it turns over in the dark theme.
 - Headings are plain and short: 「どちらを使うか」, not a slogan.
 
-## 4. Build
+## 4. Make the page
 
 ```bash
-node <skill-dir>/scripts/build.mts content.html [out.html]
+cp <skill-dir>/assets/page.html <subject>/index.html
 ```
 
-It needs Node 22.18 or newer and nothing installed, and writes `index.html`
-beside the content unless given a name. The language comes from the text;
-`--lang` overrides it. Errors (a missing `alt`, something loaded from
-elsewhere, a repeated id) stop the build. Fix warnings about colours as well:
-they mean the page breaks in one theme. Put both files where the user keeps
-such things, or in the working directory under a folder named for the subject.
+Edit the copy in four places: `lang`, `TITLE` and `DESCRIPTION` in the first
+lines, and `<!-- CONTENT -->` near the end, which the content replaces. The
+stylesheet between them needs no reading and no change. Put the page where
+the user keeps such things, or in the working directory under a folder named
+for the subject.
+
+The file has to work alone, so check before looking at it:
+
+- nothing loads from elsewhere: no web font, CDN script or remote image. A
+  local image goes in as a data URI (`base64 -i picture.png`);
+- one `h1`, in the header, and nothing deeper than `h3`;
+- every `img` has an `alt`, every drawing `role="img"` and an `aria-label`;
+- no `id` is used twice, and no colour is written by hand: a token or a tone
+  class works in both themes, a hex value in one.
 
 ## 5. Look at it
 
@@ -120,12 +127,11 @@ that the page was not looked at.
 
 Give the path to the page, or publish it only if the user asked for that. In
 the reply, say in a line or two what the page explains and which figures and
-numbers are your own rather than the source's. Keep the content file: later
-changes are made there and built again.
+numbers are your own rather than the source's.
 
 ## The look
 
-`page.css` does this already; keep to it in anything you add.
+The stylesheet does this already; keep to it in anything you add.
 
 - Paper and ink. Greys for everything, and colour only for a state (worked,
   waiting, failed) or the one thing to look at. No brand colour, no gradients.

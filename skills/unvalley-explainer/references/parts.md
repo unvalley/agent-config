@@ -1,8 +1,9 @@
 # Parts
 
-The markup `assets/page.css` styles. Copy a part, keep its class names, and
-change the words. Everything here works in both themes, on a phone and with a
-keyboard as it is, so add your own CSS only for a drawing these cannot make.
+The markup that the stylesheet in `assets/page.html` styles. Copy a part, keep
+its class names, and change the words. Everything here works in both themes,
+on a phone and with a keyboard as it is, so add your own CSS only for a
+drawing these cannot make, in a `<style>` before that figure.
 
 - [Text](#text)
 - [Figure](#figure)
@@ -24,7 +25,8 @@ without a URL is named by its file or title, without a link.
 </header>
 ```
 
-`h2` names a section and draws its own hairline; the build gives it an id.
+`h2` names a section and draws its own hairline; give it an `id` if something
+links to it.
 `h3` names a point inside a section, its text right below. Plain `p`, `ul`,
 `ol`, `strong`, `em`, `a` and `code` need no classes.
 
@@ -121,12 +123,12 @@ or two lines. Leave out `.strip` when nothing can be changed.
 
 `dl.stats` holds two to four figures, each a short label over a value.
 
-A picture from the source stands without a surface. Local files are put
-inside the page by the build.
+A picture from the source stands without a surface. Its file goes into the
+page as a data URI.
 
 ```html
 <figure>
-  <img src="diagram.png" alt="送信側と受信側の間を、パケットと確認応答が行き来する図">
+  <img src="data:image/png;base64,…" alt="送信側と受信側の間を、パケットと確認応答が行き来する図">
   <figcaption>RFC 5681の状態遷移。</figcaption>
 </figure>
 ```
@@ -265,7 +267,7 @@ to colour the dot when the state is good, close or failing.
 The first state is the one that shows the point, and the text around the
 figure makes sense to someone who never touches it.
 
-Check the model by hand or with a few lines of Node before writing about it:
+Check the model by hand or with a few lines of script before writing about it:
 every number in the text has to come out of it.
 
 ## Colour
@@ -286,5 +288,5 @@ tone when there is one (blue, green, amber, red).
 
 Never tell things apart by colour alone: the row's name, the caption or an
 outline says it too. For CSS of your own, use the tokens at the top of
-`assets/page.css` (`--ink`, `--muted`, `--rule`, `--surface`, `--well` and the
+the stylesheet (`--ink`, `--muted`, `--rule`, `--surface`, `--well` and the
 rest), which have a value for each theme.
