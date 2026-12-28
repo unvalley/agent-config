@@ -484,6 +484,10 @@ figure > img {
   column-gap: 1.25rem;
   margin: 1rem 0 0;
 }
+/* Three stay on one row on a phone; two and four fill rows of two. */
+.stats:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, 1fr);
+}
 @media (width >= 40rem) {
   .stats {
     grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
