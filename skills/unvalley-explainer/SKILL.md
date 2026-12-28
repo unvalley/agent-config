@@ -85,6 +85,13 @@ The text carries the explanation, so:
 - Short paragraphs, one point each. Concrete numbers, and the sum shown when
   one is worked out.
 - Say what it costs and when it does not apply.
+- Make a list of what the reader takes item by item: conditions that must all
+  hold, cases handled differently, options, steps, things to check, what to
+  try in a figure. A sentence before it says what the items are, and the
+  items share one shape. Two items are enough when they contrast.
+- Keep in paragraphs what is an argument: a reason, a cause, a story, any
+  sentence that leans on the one before it. If a section has become all
+  bullets, or an item needs a paragraph, turn it back into text.
 - Say how to read a figure before it: what a dot, a row or a colour stands
   for. Never call ink black or white, since it turns over in the dark theme.
 - Headings are plain and short: 「どちらを使うか」, not a slogan.

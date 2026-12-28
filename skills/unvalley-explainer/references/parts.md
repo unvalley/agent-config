@@ -68,6 +68,17 @@ On a phone each row becomes a block with the headings beside the cells.
 </table>
 ```
 
+Conditions, cases, options or things to check, a sentence each. Items that
+have a name start with it in `strong`; steps in order are an `ol`.
+
+```html
+<p>送る量を減らすのは、次のどちらかが起きたときです。</p>
+<ul>
+  <li><strong>タイムアウト</strong>：確認応答が時間内に届かない。</li>
+  <li><strong>重複した確認応答</strong>：同じ番号の応答が3つ続けて届く。</li>
+</ul>
+```
+
 Names with a few words each: the parts of a thing, terms, what a document
 contains.
 
