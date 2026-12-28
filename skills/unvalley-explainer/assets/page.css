@@ -1,0 +1,1156 @@
+/* The look of an unvalley.me article, for a page that stands on its own.
+   Values come from the site (tailwind.config.js, public/css/tailwind.css,
+   components/demo/DemoParts.tsx, system-design/_components/parts.tsx).
+   scripts/build.mts puts this file and the font inside every page. */
+
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("inter-latin.woff2") format("woff2");
+}
+
+/* Hiragino Sans by weight: left to itself, Chrome on macOS draws 500 with
+   the text's own weight, so Japanese headings look no heavier than text. */
+@font-face {
+  font-family: "Japanese Gothic";
+  src: local("HiraginoSans-W3"), local("Hiragino Sans W3"),
+    local("NotoSansCJKjp-Regular"), local("Noto Sans CJK JP Regular");
+  font-weight: 400 450;
+  unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-4DBF, U+4E00-9FFF,
+    U+F900-FAFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Japanese Gothic";
+  src: local("HiraginoSans-W5"), local("Hiragino Sans W5"),
+    local("NotoSansCJKjp-Medium"), local("Noto Sans CJK JP Medium");
+  font-weight: 500;
+  unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-4DBF, U+4E00-9FFF,
+    U+F900-FAFF, U+FF00-FFEF;
+}
+@font-face {
+  font-family: "Japanese Gothic";
+  src: local("HiraginoSans-W6"), local("Hiragino Sans W6"),
+    local("NotoSansCJKjp-Bold"), local("Noto Sans CJK JP Bold");
+  font-weight: 600;
+  unicode-range: U+3000-30FF, U+31F0-31FF, U+3400-4DBF, U+4E00-9FFF,
+    U+F900-FAFF, U+FF00-FFEF;
+}
+
+/* ---- Tokens: paper and ink ---- */
+
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#fafafa, #171717);
+  --surface: light-dark(#fff, #171717);
+  --ink: light-dark(#0a0a0a, #fafafa);
+  --heading: light-dark(#171717, #f5f5f5);
+  --text: light-dark(#404040, #f5f5f5);
+  --soft: light-dark(#525252, #d4d4d4);
+  --muted: light-dark(#737373, #a3a3a3);
+  --faint: light-dark(#a3a3a3, #737373);
+  --rule: light-dark(#d4d4d4, #404040);
+  --ring: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.1));
+  --strip: light-dark(rgb(0 0 0 / 0.03), rgb(255 255 255 / 0.05));
+  --well: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.09));
+  --link: light-dark(#1d293d, #62748e);
+  --link-hover: light-dark(#62748e, #90a1b9);
+  --code: #f6339a;
+  --code-ground: light-dark(#f5f5f5, #262626);
+
+  /* Colour only where it means something. */
+  --ok: #00bc7d;
+  --warn: #fe9a00;
+  --bad: #ff2056;
+  --mark: #00a6f4;
+  --warn-text: light-dark(#bb4d00, #ffb900);
+  --bad-text: light-dark(#ec003f, #ff637e);
+
+  --sans: Inter, "Japanese Gothic", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  --mono: ui-monospace, SFMono-Regular, Menlo, "Japanese Gothic", monospace;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+.ok {
+  --tone: var(--ok);
+}
+.warn {
+  --tone: var(--warn);
+  --tone-text: var(--warn-text);
+}
+.bad {
+  --tone: var(--bad);
+  --tone-text: var(--bad-text);
+}
+.mark {
+  --tone: var(--mark);
+}
+.soft {
+  --tone: var(--rule);
+}
+
+/* ---- Page ---- */
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--paper);
+  text-underline-offset: 0.3em;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 400 1rem / 1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+[lang|="ja"] {
+  line-break: strict;
+}
+.page {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 2.5rem 1rem 7.5rem;
+}
+@media (width >= 40rem) {
+  .page {
+    max-width: 45rem;
+    padding-inline: 1.5rem;
+  }
+}
+.bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+}
+
+.theme {
+  position: relative;
+}
+.theme summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 2.75rem;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.15s;
+}
+.theme summary::-webkit-details-marker {
+  display: none;
+}
+.theme:is([open], :hover) summary {
+  color: var(--heading);
+}
+.theme summary svg {
+  width: 0.625rem;
+  transition: transform 0.15s;
+}
+.theme[open] summary svg {
+  transform: rotate(180deg);
+}
+.theme fieldset {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% - 2px);
+  right: 0;
+  display: grid;
+  min-width: 9rem;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: light-dark(#fff, #1a1a1a);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ring), 0 2px 8px rgb(0 0 0 / 0.08),
+    0 4px 16px rgb(0 0 0 / 0.06);
+}
+.theme label {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  height: 2.25rem;
+  padding-inline: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.theme label:hover {
+  background: var(--strip);
+}
+.theme label::before {
+  content: "";
+  width: 0.625rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--faint);
+  border-radius: 50%;
+}
+.theme label:has(:checked)::before {
+  border-color: currentColor;
+  background: radial-gradient(circle, currentColor 2px, transparent 2.5px);
+}
+
+.hidden,
+.theme input,
+.theme legend,
+.choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:is(a, summary, button):focus-visible,
+:is(label):has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* ---- Text: every heading is body size; room and colour set levels apart ---- */
+
+article > header {
+  margin-bottom: 2rem;
+}
+article > header h1 {
+  margin: 0;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-wrap: balance;
+}
+article > header p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+article {
+  line-height: 1.75;
+  text-autospace: normal;
+  text-spacing-trim: normal;
+}
+article:lang(ja) {
+  line-height: 1.875;
+  letter-spacing: 0.03em;
+}
+article > header {
+  line-height: 1.5rem;
+  letter-spacing: normal;
+}
+:is(p, li, figcaption) {
+  font-weight: 450;
+}
+:is(p, li) {
+  text-wrap: pretty;
+}
+@supports (hanging-punctuation: first) {
+  :is(p, li):lang(ja) {
+    text-wrap: wrap;
+  }
+}
+article > p {
+  margin: 1.75rem 0;
+}
+h2 {
+  overflow: hidden;
+  margin: 3rem 0 1.25rem;
+  padding-right: 3em;
+  color: var(--heading);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  letter-spacing: normal;
+  scroll-margin-top: 2.5rem;
+}
+/* The hairline from a section's name to the column's edge. */
+h2::after {
+  content: "";
+  display: inline-block;
+  position: relative;
+  top: -0.1em;
+  width: 100%;
+  height: 1px;
+  margin-inline: 0.75em calc(-100% - 0.75em);
+  background: currentColor;
+  opacity: 0.15;
+  vertical-align: middle;
+}
+h3 {
+  margin: 2.5rem 0 0;
+  color: var(--heading);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.75rem;
+  letter-spacing: normal;
+}
+h2 + h3 {
+  margin-top: 1.25rem;
+}
+article > h3 + * {
+  margin-top: 0;
+}
+:is(h1, h2, h3):lang(ja) {
+  font-feature-settings: "palt";
+  word-break: auto-phrase;
+}
+strong {
+  color: var(--heading);
+  font-weight: 600;
+}
+em:lang(ja) {
+  font-style: normal;
+  font-weight: 500;
+}
+a {
+  color: var(--link);
+  font-weight: 500;
+  text-decoration: underline 1px var(--faint);
+  overflow-wrap: anywhere;
+}
+a:hover {
+  color: var(--link-hover);
+  text-decoration-style: wavy;
+}
+article > :is(ul, ol),
+.answer > :is(ul, ol) {
+  margin: 1.25rem 0;
+  padding-left: 1.25rem;
+}
+article > :is(ul, ol) > li,
+.answer > :is(ul, ol) > li {
+  margin: 0;
+  padding-left: 0.25rem;
+}
+article > :is(ul, ol) > li + li,
+.answer > :is(ul, ol) > li + li {
+  margin-top: 0.5rem;
+}
+li::marker {
+  color: var(--muted);
+}
+ol > li::marker {
+  font-weight: 600;
+}
+/* A formula, a definition or the question set: upright, no quotation marks. */
+blockquote {
+  margin: 1.75rem 0;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--rule);
+  color: var(--heading);
+}
+blockquote p {
+  margin: 0;
+  font-weight: 500;
+}
+blockquote p + p {
+  margin-top: 0.75rem;
+}
+/* Starts with ※; later lines start after it. */
+.note {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.75;
+  text-indent: 1em hanging each-line;
+}
+code,
+kbd,
+samp {
+  font-family: var(--mono);
+  font-weight: 400;
+  letter-spacing: normal;
+  text-autospace: no-autospace;
+}
+:not(pre) > :is(code, kbd, samp) {
+  padding: 2px 4px;
+  border-radius: 0.25rem;
+  background: var(--code-ground);
+  color: var(--code);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+pre {
+  overflow-x: auto;
+  margin: 1.75rem 0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--ring);
+  color: var(--heading);
+  font: 400 0.875rem / 1.7 var(--mono);
+  letter-spacing: normal;
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
+  tab-size: 2;
+}
+pre i {
+  color: var(--muted);
+  font-style: normal;
+}
+/* The part of the code the text is about. */
+pre mark {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--mark) 18%, transparent);
+  color: inherit;
+}
+
+/* ---- A figure: a white surface, a grey strip of controls, a line below ---- */
+
+figure {
+  margin: 2.5rem 0 2rem;
+  letter-spacing: normal;
+}
+.surface {
+  padding: 0.375rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--ring);
+}
+.stage {
+  min-width: 0;
+  padding: 1rem 1rem 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+.stage p {
+  margin: 0;
+  font-weight: 400;
+}
+.stage > .label {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+figcaption {
+  max-width: 34rem;
+  margin: 0.75rem auto 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  text-align: center;
+  text-wrap: balance;
+}
+/* A centred caption is short enough to break between phrases. */
+figcaption:lang(ja) {
+  word-break: auto-phrase;
+}
+/* The line that says what the figure shows now, behind a dot. */
+figcaption[aria-live] {
+  min-height: 3rem;
+}
+figcaption[aria-live]::before {
+  content: "";
+  display: inline-block;
+  position: relative;
+  top: -1px;
+  width: 0.375rem;
+  aspect-ratio: 1;
+  margin-right: 0.375rem;
+  border-radius: 50%;
+  background: var(--tone, var(--faint));
+  vertical-align: middle;
+}
+figure > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Figures as a small ledger. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 1.25rem;
+  margin: 1rem 0 0;
+}
+@media (width >= 40rem) {
+  .stats {
+    grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  }
+}
+.stats > div {
+  padding: 0.5rem 0 0.625rem;
+  border-top: 1px dotted var(--rule);
+}
+.stats dt {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+}
+.stats dd {
+  margin: 0.125rem 0 0;
+  color: var(--tone-text, var(--ink));
+  font: 400 0.875rem / 1.25rem var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Marks, shared by lanes, bars and cells ---- */
+
+/* Rows on one scale of time (or any other scale): a name, a track, a value.
+   --x is a place on the track and --w a length, both from 0 to 1. */
+.lanes,
+.bars {
+  display: grid;
+  grid-template-columns: fit-content(8rem) minmax(0, 1fr) auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lanes > *,
+.bars > * {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: 0.75rem;
+  padding-block: 0.5rem;
+  border-top: 1px dotted var(--rule);
+  font-weight: 400;
+}
+:is(.lanes, .bars) > * > :first-child {
+  color: var(--heading);
+}
+:is(.lanes, .bars) b {
+  grid-column: 3;
+  color: var(--tone-text, var(--ink));
+  font: 400 0.8125rem / 1.25rem var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.track {
+  position: relative;
+  grid-column: 2;
+  height: 1.25rem;
+  /* Half a dot, so one at the very start keeps clear of the name. */
+  margin-inline: 0.25rem;
+}
+.track::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--well);
+}
+.track > * {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--x, 0) * 100%);
+  background: var(--tone, var(--ink));
+  translate: 0 -50%;
+}
+.track > .dot {
+  width: 0.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+.track > .span {
+  width: calc(var(--w, 0) * 100%);
+  min-width: 2px;
+  height: 0.375rem;
+  border-radius: 1rem;
+}
+/* What was planned, refused or never arrived. */
+.track > .open {
+  border: 1px dashed var(--tone, var(--faint));
+  background: var(--surface);
+}
+/* Dashes on a ring this small read as specks. */
+.track > .dot.open {
+  border: 1.5px solid var(--tone, var(--faint));
+}
+.lanes > .axis {
+  padding-block: 0.125rem 0.375rem;
+  border: 0;
+}
+.axis .track::before {
+  content: none;
+}
+.axis .track > * {
+  background: none;
+  color: var(--muted);
+  font: 400 0.6875rem / 1rem var(--mono);
+  translate: -50% -50%;
+  white-space: nowrap;
+}
+.axis .track > :first-child {
+  translate: 0 -50%;
+}
+.axis .track > :last-child {
+  translate: -100% -50%;
+}
+
+/* Lengths to compare: --v from 0 to 1. */
+.bars i {
+  grid-column: 2;
+  height: 0.375rem;
+  border-radius: 1rem;
+  background: linear-gradient(
+    to right,
+    var(--tone, var(--ink)) calc(var(--v) * 100%),
+    var(--well) 0
+  );
+}
+@media (width < 40rem) {
+  .bars {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .bars > * {
+    row-gap: 0.25rem;
+  }
+  .bars b {
+    grid-area: 1 / 2;
+  }
+  .bars i {
+    grid-area: 2 / 1 / auto / -1;
+  }
+}
+
+/* Many of one thing, counted by eye: --columns to a row. */
+.cells {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 20), minmax(0, 1fr));
+  gap: 3px;
+}
+.cells > * {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: var(--well);
+}
+.cells > :is(.on, .ok, .warn, .bad, .mark, .soft) {
+  background: var(--tone, var(--ink));
+}
+.cells > .open {
+  border: 1px dashed var(--tone, var(--faint));
+  background: none;
+}
+
+/* Steps or parts in a line, folding downwards on a phone. */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.flow > li {
+  position: relative;
+  flex: 1;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 1px var(--tone, var(--rule));
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+}
+.flow > li > b {
+  display: block;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.flow > li + li::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 1.25rem;
+  width: 1px;
+  height: 18px;
+  background: var(--faint);
+}
+.flow > li + li::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: calc(1.25rem - 2.5px);
+  width: 6px;
+  aspect-ratio: 1;
+  border: solid var(--faint);
+  border-width: 0 1px 1px 0;
+  rotate: 45deg;
+}
+@media (width >= 40rem) {
+  .flow {
+    flex-direction: row;
+  }
+  .flow > li + li::before {
+    bottom: auto;
+    top: 1.25rem;
+    left: auto;
+    right: calc(100% + 5px);
+    width: 18px;
+    height: 1px;
+  }
+  .flow > li + li::after {
+    bottom: auto;
+    top: calc(1.25rem - 2.5px);
+    left: auto;
+    right: calc(100% + 5px);
+    rotate: -45deg;
+  }
+}
+
+/* Any other diagram: SVG, coloured by these classes and never by hand. */
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+  font: 400 12px var(--sans);
+}
+.diagram text {
+  fill: var(--tone-text, var(--heading));
+}
+.diagram .sub {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.diagram .num {
+  font-family: var(--mono);
+}
+.diagram .box {
+  fill: var(--surface);
+  stroke: var(--tone, var(--rule));
+}
+.diagram .fill {
+  fill: var(--tone, var(--ink));
+}
+.diagram .on-fill {
+  fill: var(--paper);
+}
+.diagram .wire {
+  fill: none;
+  stroke: var(--tone, var(--faint));
+  stroke-width: 1.25;
+}
+.diagram .dashed {
+  stroke-dasharray: 3 3;
+}
+.wide {
+  display: none;
+}
+@media (width >= 40rem) {
+  .wide {
+    display: block;
+  }
+  .narrow {
+    display: none;
+  }
+}
+
+/* ---- Controls, all native inputs ---- */
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.625rem;
+  background: var(--strip);
+  color: var(--text);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.slider {
+  display: flex;
+  flex: 1 1 9rem;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding-bottom: 0.375rem;
+}
+/* Beside another control, the track is level with that control's middle. */
+@media (width >= 40rem) {
+  .strip:has(> :not(.slider)) > .slider {
+    padding-bottom: 0.75rem;
+  }
+}
+.slider > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.slider output {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+input[type="range"] {
+  --fill: 50%;
+  width: 100%;
+  height: 4px;
+  margin: 0;
+  border-radius: 1rem;
+  background: linear-gradient(
+    to right,
+    light-dark(rgb(0 0 0 / 0.22), rgb(255 255 255 / 0.35)) var(--fill),
+    light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.1)) 0
+  );
+  appearance: none;
+  cursor: pointer;
+}
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--faint);
+  outline-offset: 4px;
+}
+.slider:has(:focus-visible) {
+  outline: 0;
+}
+input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 1px 3px rgb(0 0 0 / 0.16);
+  appearance: none;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 1px 3px rgb(0 0 0 / 0.16);
+}
+/* Safari on an iPhone moves a slider only from its thumb: a 28px box, with
+   the 16px thumb drawn inside it. */
+@media (pointer: coarse) {
+  input[type="range"]::-webkit-slider-runnable-track {
+    margin-inline: -6px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(
+        circle,
+        #fff 7.75px,
+        rgb(0 0 0 / 0.12) 8.25px 8.75px,
+        transparent 9.25px
+      ),
+      radial-gradient(
+        circle at 50% calc(50% + 1px),
+        rgb(0 0 0 / 0.16) 7px,
+        transparent 11px
+      );
+    box-shadow: none;
+  }
+}
+.choice {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choice legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+.choice > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: fit-content;
+  padding: 2px;
+  border-radius: 0.5rem;
+  background: var(--well);
+}
+.choice label {
+  position: relative;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.375rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+}
+.choice label:hover {
+  color: var(--heading);
+}
+.choice label:has(:checked) {
+  background: light-dark(#fff, rgb(255 255 255 / 0.15));
+  box-shadow: light-dark(rgb(0 0 0 / 0.06), transparent) 0 0 0 1px,
+    light-dark(rgb(0 0 0 / 0.08), transparent) 0 1px 2px;
+  color: var(--ink);
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.75rem;
+  cursor: pointer;
+}
+.switch input {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 16px;
+  margin: 0;
+  border-radius: 1rem;
+  background: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.18));
+  appearance: none;
+  cursor: pointer;
+  outline: 0;
+  transition: background-color 0.15s;
+}
+.switch input::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.16);
+  transition: translate 0.15s;
+}
+.switch input:checked {
+  background: var(--ink);
+}
+.switch input:checked::before {
+  background: var(--paper);
+  translate: 12px 0;
+}
+/* Something done once: an outline, so it does not read as a chosen option. */
+.action {
+  min-height: 1.75rem;
+  padding: 0.25rem 0.625rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.16));
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.action:hover {
+  background: light-dark(#fff, rgb(255 255 255 / 0.1));
+  color: var(--ink);
+}
+.action:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+@media (pointer: coarse) {
+  .choice label {
+    padding-block: 0.5rem;
+  }
+  .action,
+  .switch {
+    min-height: 2rem;
+  }
+}
+
+/* ---- Set in the text itself, ruled with dots ---- */
+
+table {
+  width: 100%;
+  margin: 1.75rem 0;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  letter-spacing: normal;
+  line-height: 1.5rem;
+  text-align: left;
+}
+thead :is(th, td) {
+  padding: 0 1rem 0.5rem 0;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1rem;
+  vertical-align: bottom;
+}
+tbody tr {
+  border-top: 1px dotted var(--rule);
+}
+tbody :is(th, td) {
+  padding: 0.625rem 1rem 0.625rem 0;
+  color: var(--soft);
+  font-weight: 400;
+  vertical-align: top;
+}
+tbody th {
+  width: 26%;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+tbody th:nth-last-child(n + 4) {
+  width: 20%;
+}
+.num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* On a phone a row is a block, with the headings beside what they head. */
+@media (width < 40rem) {
+  table,
+  tbody {
+    display: block;
+  }
+  thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  tbody tr {
+    display: block;
+    padding-block: 0.75rem;
+  }
+  tbody :is(th, td) {
+    display: block;
+    width: auto !important;
+    padding: 0;
+  }
+  tbody td {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    margin-top: 0.375rem;
+  }
+  tbody td::before {
+    content: attr(data-head);
+    padding-top: 0.25rem;
+    color: var(--muted);
+    font: 400 0.6875rem / 1rem var(--sans);
+    white-space: normal;
+  }
+}
+
+/* A question, closed until the reader has thought about it. */
+article > details {
+  border-top: 1px dotted var(--rule);
+}
+article > details:not(:has(+ details)) {
+  margin-bottom: 1.75rem;
+  border-bottom: 1px dotted var(--rule);
+}
+article > details > summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  color: var(--heading);
+  line-height: 1.75rem;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.15s;
+}
+article > details > summary::-webkit-details-marker {
+  display: none;
+}
+article > details > summary:hover {
+  color: var(--muted);
+}
+article > details > summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 8px 5px 0;
+  border: solid var(--faint);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  transition: rotate 0.15s;
+}
+article > details[open] > summary::after {
+  margin-top: 12px;
+  rotate: 225deg;
+}
+.answer {
+  padding-bottom: 1.5rem;
+}
+.answer > p {
+  margin: 1rem 0 0;
+}
+.answer > p:first-child {
+  margin-top: 0;
+}
+
+/* A name, a dotted leader, a few words: parts, terms, contents of a thing. */
+.rows {
+  margin: 1.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+.rows > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  padding: 0.25rem 0;
+}
+article > .rows > li + li {
+  margin-top: 0;
+}
+.rows > li > :first-child {
+  color: var(--heading);
+  font-weight: 500;
+}
+.rows > li > :last-child {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+@media (width >= 40rem) {
+  .rows > li {
+    flex-wrap: nowrap;
+  }
+  .rows > li > :first-child {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .rows > li > :first-child::after {
+    content: "";
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 1px dotted var(--rule);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .bar,
+  .strip {
+    display: none;
+  }
+  figure,
+  tr {
+    break-inside: avoid;
+  }
+}

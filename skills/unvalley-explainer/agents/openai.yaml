@@ -1,0 +1,4 @@
+interface:
+  display_name: "unvalley Explainer"
+  short_description: "Explain a document or concept as an unvalley.me-style HTML page"
+  default_prompt: "Use $unvalley-explainer to explain how consistent hashing works as an HTML page with an interactive figure."

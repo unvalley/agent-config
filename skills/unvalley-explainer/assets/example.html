@@ -1,0 +1,154 @@
+<header>
+  <h1>デバウンスとスロットル</h1>
+  <p>概念の解説 · 図は1つ、操作できます</p>
+</header>
+
+<p>文字の入力やスクロールは、短い間に何度も起きます。そのたびに検索や保存を走らせると、ほとんどが無駄になります。デバウンスとスロットルは、どちらもその回数を減らす方法です。違うのは、いつ動くかです。</p>
+
+<p>デバウンスは、出来事が止むのを待ち、止んでから1回だけ動きます。スロットルは、続いている間も一定の間隔で動きます。下の図は、同じ11回の入力を両方に渡した結果です。</p>
+
+<figure id="calls">
+  <div class="surface">
+    <div class="stage">
+      <p class="label">11回の入力で、処理が何回動くか</p>
+      <div class="lanes">
+        <div><span>入力</span><div class="track" data-row="inputs"></div></div>
+        <div><span>デバウンス</span><div class="track" data-row="debounce"></div></div>
+        <div><span>スロットル</span><div class="track" data-row="throttle"></div></div>
+        <div class="axis" aria-hidden="true"><span></span><div class="track"><span style="--x: 0">0秒</span><span style="--x: 0.3333">1秒</span><span style="--x: 0.6667">2秒</span><span style="--x: 1">3秒</span></div></div>
+      </div>
+      <dl class="stats">
+        <div><dt>そのまま動かす</dt><dd>11回</dd></div>
+        <div><dt>デバウンス</dt><dd data-value="debounce"></dd></div>
+        <div><dt>スロットル</dt><dd data-value="throttle"></dd></div>
+        <div><dt>最後の入力から結果まで</dt><dd data-value="delay"></dd></div>
+      </dl>
+    </div>
+    <div class="strip">
+      <label class="slider">
+        <span>待ち時間 <output></output></span>
+        <input type="range" min="50" max="800" step="50" value="300">
+      </label>
+    </div>
+  </div>
+  <figcaption aria-live="polite"></figcaption>
+</figure>
+
+<h2>試すこと</h2>
+
+<ol>
+  <li>待ち時間を100ミリ秒まで縮める。どちらも11回になり、何も減らない。1文字ごとの間隔のほうが長く、毎回「止んだ」とみなされるため。</li>
+  <li>700ミリ秒まで延ばす。デバウンスは最後の1回だけになる。その代わり、入力が終わってから結果が出るまでも700ミリ秒かかる。</li>
+</ol>
+
+<h2>どちらを使うか</h2>
+
+<p>途中の結果が要るかどうかで決まります。</p>
+
+<table>
+  <thead>
+    <tr><td></td><th scope="col">向いているとき</th><th scope="col">弱いところ</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">デバウンス</th>
+      <td>最後の状態だけが要る。検索の候補、下書きの保存、ウィンドウの大きさが決まったあとの計算</td>
+      <td>出来事が止まないかぎり、一度も動かない</td>
+    </tr>
+    <tr>
+      <th scope="row">スロットル</th>
+      <td>途中の状態も要る。スクロール位置の表示、ドラッグ中の描画、位置の送信</td>
+      <td>途中の値で動く回が、必ず混ざる</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>仕組み</h2>
+
+<p>デバウンスは、呼ばれるたびに前の予約を取り消し、予約を入れ直します。短い間隔で呼ばれているうちは、予約の時刻が先へずれ続けます。</p>
+
+<pre><code>function debounce(run, wait) {
+  let timer;
+  return (...args) =&gt; {
+    <mark>clearTimeout(timer);</mark> <i>// 前の予約を取り消す</i>
+    timer = setTimeout(() =&gt; run(...args), wait);
+  };
+}</code></pre>
+
+<p>スロットルは、前に動いた時刻を覚えておき、待ち時間がたつまでは次を動かしません。図のスロットルは、最初の1回をすぐに動かし、待っている間に来た入力を、区切りの時刻に1回にまとめています。</p>
+
+<h2>見落としやすいこと</h2>
+
+<details>
+  <summary>自動保存をデバウンスだけにすると、何が困りますか</summary>
+  <div class="answer">
+    <p>休まずに書き続けている間は、一度も保存されません。その間にページが落ちると、書いた分がすべて消えます。「長くても10秒に1回は動かす」という上限を足すと、失うのは10秒分までになります。</p>
+  </div>
+</details>
+<details>
+  <summary>検索の候補が、前の文字のものに戻ることがあるのはなぜですか</summary>
+  <div class="answer">
+    <p>デバウンスが減らすのは送る回数で、返ってくる順番までは揃えません。先に送った検索があとから返ると、古い候補で上書きされます。新しく送るときに前の検索を取り消すか、最後に送ったもの以外の返事を捨てます。</p>
+  </div>
+</details>
+
+<h2>参考</h2>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Debounce">Debounce（MDN）</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Throttle">Throttle（MDN）</a></li>
+</ul>
+
+<p class="note">※ 図の入力の時刻は、説明のために作ったものです。</p>
+
+<script type="module">
+  // The model: when each way runs, in milliseconds, for the same inputs.
+  const inputs = [0, 120, 230, 350, 480, 1000, 1110, 1240, 1350, 1470, 2050];
+  const scale = 3000;
+
+  const debounce = (wait) =>
+    inputs
+      .filter((at, index) => (inputs[index + 1] ?? Infinity) - at > wait)
+      .map((at) => at + wait);
+
+  const throttle = (wait) => {
+    const runs = [];
+    for (const at of inputs) {
+      const last = runs.at(-1) ?? -Infinity;
+      if (at < last) continue; // already gathered into the run to come
+      runs.push(Math.max(at, last + wait));
+    }
+    return runs;
+  };
+
+  // The drawing: everything on the page follows from the one setting.
+  const figure = document.querySelector("#calls");
+  const slider = figure.querySelector("input");
+  const caption = figure.querySelector("figcaption");
+  const show = (row, times, tone) => {
+    figure.querySelector(`[data-row="${row}"]`).innerHTML = times
+      .map((at) => `<i class="dot ${tone}" style="--x: ${at / scale}"></i>`)
+      .join("");
+  };
+  const say = (name, text) => {
+    figure.querySelector(`[data-value="${name}"]`).textContent = text;
+  };
+  const draw = () => {
+    const wait = Number(slider.value);
+    const settled = debounce(wait);
+    const steady = throttle(wait);
+    show("inputs", inputs, "soft");
+    show("debounce", settled, "mark");
+    show("throttle", steady, "");
+    say("debounce", `${settled.length}回`);
+    say("throttle", `${steady.length}回`);
+    say("delay", `${wait} ms`);
+    figure.querySelector("output").textContent = `${wait} ms`;
+    caption.textContent =
+      settled.length === 1
+        ? "どの途切れよりも待ち時間が長いので、デバウンスは最後に1回だけ動きます。"
+        : `入力が${wait}ミリ秒より長く途切れるたびに、デバウンスは動きます。ここでは${settled.length}回です。`;
+  };
+  slider.addEventListener("input", draw);
+  draw();
+</script>
