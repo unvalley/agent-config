@@ -35,12 +35,12 @@ This repository's own skills can also be installed elsewhere:
 
 ```sh
 npx skills add unvalley/agent-config
-gh skill install unvalley/agent-config/skills/unv-design-principles
+gh skill install unvalley/agent-config/skills/unv-design
 ```
 
 ## Authoring a skill
 
-Prefix each skill name with `unv-`, as in `unv-design-principles`. Use the
+Prefix each skill name with `unv-`, as in `unv-design`. Use the
 full name for `<name>` below.
 
 1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter.

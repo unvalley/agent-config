@@ -24,7 +24,7 @@ loading, refetching, empty and failed states, optimistic updates and undo in
 `better-layout`; keyboard shortcuts, arrow-key row navigation, modifier-click
 multi-select, and focus after a delete in `unv-keyboard-ui`; wording in
 `better-writing`. The general craft rules are in
-`unv-design-principles`. Code for each pattern below is in
+`unv-design`. Code for each pattern below is in
 [references/patterns.md](references/patterns.md).
 
 ## 1. Choose the view first

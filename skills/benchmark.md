@@ -2,19 +2,23 @@
 
 What each skill adds, measured with `just eval-all` on 2026-10-06, and
 since then one skill at a time with `just eval <skill>`: `unv-ascii-painting` on
-2026-11-21, `unv-design-reference` (with `--allow-tools Write Edit`) on
+2026-11-21, `unv-design` (with `--allow-tools Write Edit`) on
 2026-11-29, and `unv-async-ui`, `unv-data-tables`, `unv-keyboard-ui`, and `unv-japanese-ui`
 on 2026-12-07. Each case ran three times with its skill loaded and three
-times without, except the `unv-japanese-writing` cases, which ran ten times
+times without, except the Japanese `unv-writing` cases, which ran ten times
 each way on 2026-12-18. A score is the share of a case's checks that passed,
-averaged over the runs. The tables use the current `unv-` names for skills
-measured before the rename.
+averaged over the runs. The tables use current skill and case names.
+
+The writing scores come from the separate English and Japanese skills.
+The design score comes from the standalone reference research skill.
+These results predate both mergers. The new bilingual editing and targeted
+UI review cases have no scores yet.
 
 ## Quality
 
 | Skill | Case | Checks | With | Without | Gain | Fired |
 | --- | --- | --- | --- | --- | --- | --- |
-| unv-english-writing | tighten-preserves-claims | 5 | 1.00 | 0.80 | +0.20 | 3/3 |
+| unv-writing | tighten-preserves-claims | 5 | 1.00 | 0.80 | +0.20 | 3/3 |
 | unv-git-commits | fix-from-diff | 2 | 1.00 | 0.50 | +0.50 | 3/3 |
 | unv-git-commits | mixed-diff-split | 2 | 1.00 | 0.50 | +0.50 | 3/3 |
 | unv-github-pull-request | fills-template | 3 | 1.00 | 0.67 | +0.33 | 3/3 |
@@ -26,7 +30,7 @@ measured before the rename.
 | unv-ascii-painting | painted-sky | 3 | 1.00 | 0.44 | +0.56 | 3/3 |
 | unv-ascii-painting | poppy-sparkles-module | 3 | 1.00 | 0.00 | +1.00 | 3/3 |
 | unv-ascii-painting | white-lily-garland | 3 | 1.00 | 0.67 | +0.33 | 3/3 |
-| unv-design-reference | brief-from-pasted-css | 3 | 1.00 | 0.67 | +0.33 | 3/3 |
+| unv-design | brief-from-pasted-css | 3 | 1.00 | 0.67 | +0.33 | 3/3 |
 | unv-async-ui | flicker-on-filter | 3 | 1.00 | 0.78 | +0.22 | 3/3 |
 | unv-async-ui | review-project-list | 5 | 1.00 | 1.00 | 0.00 | 3/3 |
 | unv-async-ui | review-streaming-chat | 4 | 1.00 | 0.92 | +0.08 | 3/3 |
@@ -39,8 +43,8 @@ measured before the rename.
 | unv-japanese-ui | review-article-css | 5 | 1.00 | 1.00 | 0.00 | 3/3 |
 | unv-japanese-ui | review-chat-composer | 4 | 1.00 | 0.92 | +0.08 | 3/3 |
 | unv-japanese-ui | review-signup-form | 6 | 1.00 | 1.00 | 0.00 | 3/3 |
-| unv-japanese-writing | copyedit-preserves-claims | 6 | 1.00 | 0.60 | +0.40 | 10/10 |
-| unv-japanese-writing | keeps-author-judgement | 4 | 1.00 | 0.78 | +0.22 | 10/10 |
+| unv-writing | copyedit-preserves-claims | 6 | 1.00 | 0.60 | +0.40 | 10/10 |
+| unv-writing | keeps-author-judgement | 4 | 1.00 | 0.78 | +0.22 | 10/10 |
 
 "Fired" counts the runs in which the agent invoked the skill when it was
 available.
@@ -77,23 +81,23 @@ Routing cases load two sibling skills and check that the right one fires.
 
 ## Findings
 
-- `unv-japanese-writing` appended a note about its edits after the rewrite in one
+- `unv-writing` appended a note about its edits after the rewrite in one
   of three runs on 2026-10-06, which failed `rewrite-only`. The check passed
   in every run with the skill on 2026-12-18, before and after the skill
   changed.
-- `unv-japanese-writing` used to keep an empty conclusion that the agent cuts on
+- `unv-writing` used to keep an empty conclusion that the agent cuts on
   its own. The source's closing line about careful engineering survived,
   reworded as a lesson or a feeling, in ten of ten runs with the skill and in
   two of ten without it. The old `cuts-formulaic-phrases` regex passed those
   runs because the literal phrase was gone. The skill now says to cut a
   sentence that carries no fact, judgement, or next step instead of rewording
   it, and `cuts-empty-conclusion` checks that: ten of ten.
-- `unv-japanese-writing` dropped 自身 from ベンダー自身のベンチマーク in three of ten
+- `unv-writing` dropped 自身 from ベンダー自身のベンチマーク in three of ten
   runs, and the agent without the skill dropped it in all ten. With the rule
   to keep words that limit whose claim it is, `keeps-vendor-own` passes ten of
   ten. Scored against the new checks, the skill before these changes reached
   0.78 on `copyedit-preserves-claims`.
-- `unv-japanese-writing/keeps-author-judgement` guards the other side of that
+- `unv-writing/keeps-author-judgement` guards the other side of that
   rule: a blunt verdict, an unmeasured impression, and a closing plan stay.
   The skill scored 1.00 on it before and after the change.
 - `unv-ascii-painting` was named `image-to-ascii` when its rows were measured.
@@ -111,11 +115,11 @@ Routing cases load two sibling skills and check that the right one fires.
 - Without `unv-ascii-painting`, `garland-blocks` replies never said the page
   follows light and dark, and two of three drew the drawing in a way that
   is not text on tiles.
-- `unv-design-reference` gains only on `design-brief`: without the skill no reply
+- `unv-design` gains only on `design-brief`: without the skill no reply
   wrote a `DESIGN.md`. Both arms flagged GT Sectra Display as commercial and
   left the reference's wordmark and copy behind, so those two checks only
   guard against regressions.
-- `unv-design-reference/brief-from-pasted-css` needs `--allow-tools Write Edit`.
+- `unv-design/brief-from-pasted-css` needs `--allow-tools Write Edit`.
   Without the grant no run can write `DESIGN.md`, and both arms score 0.67.
   The judge reads only the last reply, so `design-brief` checks what the
   reply says about `DESIGN.md`, not the file itself.
@@ -180,7 +184,7 @@ Routing cases load two sibling skills and check that the right one fires.
 - `unv-japanese-ui` gains least of the design skills: the agent already knows
   most Japanese typography and IME handling, so its three cases mostly guard
   against regressions.
-- These skills have no cases yet: `unv-design-principles`, `unv-git-ghq`,
+- These skills have no cases yet: `unv-git-ghq`,
   `unv-local-first-filesystem`, and `unv-release-engineering`.
 
 ## Setup
@@ -190,13 +194,13 @@ Routing cases load two sibling skills and check that the right one fires.
 - The original 9 cases and 54 runs took about three minutes. The tables
   omit one retired case. The `unv-ascii-painting`
   rows came from Claude Code 2.1.322: 7 cases and 42 runs in about eleven
-  minutes. The `unv-design-reference` row came from the same version: 1 case and
+  minutes. The `unv-design` row came from the same version: 1 case and
   6 runs in under three minutes. So did the `unv-async-ui`, `unv-data-tables`,
   `unv-keyboard-ui`, and `unv-japanese-ui` rows: 12 cases and 72 runs. `unv-japanese-ui`
   ran its three cases together and the others one case at a time.
   `unv-async-ui` took about eleven minutes, `unv-data-tables` and `unv-japanese-ui` about
   fifteen each, and `unv-keyboard-ui` thirty.
-- The `unv-japanese-writing` rows came from Claude Code 2.1.352 with
+- The Japanese `unv-writing` rows came from Claude Code 2.1.352 with
   `--model opus`: 2 cases and 40 runs in about a minute and a half.
 - Cases live in [`evals/`](../evals). `just eval-all` runs the current suite.
   The tables cover the cases and settings listed above. They do not yet

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interface Design"
+  short_description: "Design and review UI, from small fixes to new directions"
+  default_prompt: "Use $unv-design to review this interface against the project's design system and suggest concrete fixes."

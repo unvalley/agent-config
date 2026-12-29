@@ -22,7 +22,7 @@ easing and duration in `emil-design-eng` and `better-ui`, rendering one
 component in every static state in `break`, Cmd/Ctrl+Z and where focus goes
 after a delete in `unv-keyboard-ui`, bulk actions on table rows in `unv-data-tables`,
 search and submit while an IME is still converting in `unv-japanese-ui`. The
-general craft rules are in `unv-design-principles`. Code for each pattern below
+general craft rules are in `unv-design`. Code for each pattern below
 is in [references/patterns.md](references/patterns.md).
 
 ## 1. Map every async action first

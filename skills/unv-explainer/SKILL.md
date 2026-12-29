@@ -78,8 +78,8 @@ the `<header>`, the body, and last the experiment's script.
 
 The text carries the explanation, so:
 
-- Write in the user's language. For Japanese follow the `unv-japanese-writing`
-  skill, for English `unv-english-writing`, when they are available.
+- Write in the user's language. For Japanese or English prose, follow the
+  corresponding guide in `unv-writing` when available.
 - Start from what the reader can see or has met, then name it. Explain a term
   in the sentence that first uses it.
 - Short paragraphs, one point each. Concrete numbers, and the sum shown when

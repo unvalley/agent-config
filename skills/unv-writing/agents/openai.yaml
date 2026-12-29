@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing"
+  short_description: "Edit English and Japanese prose and draft Japanese text"
+  default_prompt: "Use $unv-writing to polish this text in its original language while preserving the author's voice, claims, and formatting."

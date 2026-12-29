@@ -23,7 +23,7 @@ animation on keyboard-triggered actions in `emil-design-eng`; undo toasts and
 what an action shows while it waits in `unv-async-ui`; select-all across pages,
 bulk bars, and keyboard models for tables in `unv-data-tables`; IME handling for
 Japanese text fields in `unv-japanese-ui`. The general craft rules are in
-`unv-design-principles`. Code for each pattern below is in
+`unv-design`. Code for each pattern below is in
 [references/patterns.md](references/patterns.md).
 
 ## 1. Map the actions first

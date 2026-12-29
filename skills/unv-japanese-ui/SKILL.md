@@ -20,11 +20,11 @@ message sent mid-conversion, or a phone number refused for being full-width,
 costs more than any typographic flaw.
 
 Where they are installed, other skills own the details this one points to:
-Japanese copy and prose in `unv-japanese-writing`; the type scale, measure, and
+Japanese copy and prose in `unv-writing`; the type scale, measure, and
 font loading in general in `better-typography`; labels, errors, and focus in
 `better-accessibility`; debouncing and last-request-wins for search in
 `unv-async-ui`; keyboard shortcuts in `unv-keyboard-ui`; tables and number columns
-in `unv-data-tables`. The general craft rules are in `unv-design-principles`. For
+in `unv-data-tables`. The general craft rules are in `unv-design`. For
 Japanese text, the values below replace the Latin defaults those skills
 give, such as headings at line-height 1.1, negative letter-spacing on
 headings, and a measure in `ch`. Code for each rule is in
@@ -369,7 +369,7 @@ Outputs below are from Node 26 (ICU 79); spot-check other engines.
 
 ## 13. UI labels
 
-Japanese copy and prose belong to `unv-japanese-writing`. For labels:
+Japanese copy and prose belong to `unv-writing`. For labels:
 
 - Buttons and menu items: short nouns or verbal nouns (保存, 削除, 送信, 次へ),
   the same form everywhere, not 保存 in one place and 保存する in another.
