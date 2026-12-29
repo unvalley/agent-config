@@ -184,8 +184,7 @@ Routing cases load two sibling skills and check that the right one fires.
 - `unv-japanese-ui` gains least of the design skills: the agent already knows
   most Japanese typography and IME handling, so its three cases mostly guard
   against regressions.
-- These skills have no cases yet: `unv-git-ghq`,
-  `unv-local-first-filesystem`, and `unv-release-engineering`.
+- `unv-git-ghq` has no cases yet.
 
 ## Setup
 
