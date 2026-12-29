@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Reference"
+  short_description: "Ground UI work in real reference designs and a DESIGN.md brief"
+  default_prompt: "Use $unv-design-reference to pick references for this interface and write the DESIGN.md brief before building it."
