@@ -23,7 +23,7 @@
 - Line-height ~1.4-1.6 for body; tighter for headings. Sufficient contrast
   between heading and body sizes.
 - Japanese text needs its own values, line breaking, and IME-safe input. Use
-  `unv-japanese-ui` for it.
+  `unv-ui-japanese` for it.
 
 ## Color & contrast
 
@@ -37,7 +37,7 @@
 
 - Semantic HTML (`button`, `nav`, `label`); ARIA only to fill real gaps.
 - All interactive elements are keyboard reachable with a visible focus ring.
-  Use `unv-keyboard-ui` for shortcuts, command palettes, list navigation, and
+  Use `unv-ui-keyboard` for shortcuts, command palettes, list navigation, and
   where focus goes after an action.
 - Form inputs have associated labels; images have alt text; icons-only buttons
   have accessible names.
@@ -48,7 +48,7 @@
 
 - Every interactive element has hover, focus, active, and disabled states.
 - Loading, empty, and error states are designed, not afterthoughts. Use
-  `unv-async-ui` for what the interface shows while it waits and when it fails.
+  `unv-ui-async` for what the interface shows while it waits and when it fails.
 - Transitions are fast (~150-250ms) and purposeful; easing feels natural.
 - Give immediate feedback for user actions. Use optimistic state only when the
   action is reversible or conflict-safe and failures have a recovery path.

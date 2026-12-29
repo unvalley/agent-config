@@ -1,0 +1,4 @@
+interface:
+  display_name: "Japanese UI"
+  short_description: "Japanese typography, line breaking, IME input, and forms"
+  default_prompt: "Use $unv-ui-japanese to design or review this interface's Japanese typography, line breaking, IME-safe input, and forms for Japanese users."

@@ -40,8 +40,9 @@ gh skill install unvalley/agent-config/skills/unv-design
 
 ## Authoring a skill
 
-Prefix each skill name with `unv-`, as in `unv-design`. Use the
-full name for `<name>` below.
+Prefix each skill name with `unv-`, as in `unv-design`. For names that
+include UI, put `ui` first after the prefix, as in `unv-ui-keyboard`.
+Use the full name for `<name>` below.
 
 1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter.
 2. Add `agents/openai.yaml` with `display_name`, `short_description`, and a

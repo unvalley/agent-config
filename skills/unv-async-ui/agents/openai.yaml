@@ -1,4 +1,0 @@
-interface:
-  display_name: "Async UI"
-  short_description: "Design loading, pending, failure, offline, and undo states"
-  default_prompt: "Use $unv-async-ui to map this interface's async actions and design or review what it shows while they wait and when they fail."

@@ -18,11 +18,11 @@ screen never stated costs more trust than any misaligned column.
 
 Where they are installed, other skills own the details this one points to:
 loading, refetching, empty and failed states, optimistic updates and undo in
-`unv-async-ui`; focus rings, hit areas, live regions and visually hidden text in
+`unv-ui-async`; focus rings, hit areas, live regions and visually hidden text in
 `better-accessibility`; tabular figures, truncation and wrapping basics in
 `better-typography`; spacing, breakpoints and logical properties in
 `better-layout`; keyboard shortcuts, arrow-key row navigation, modifier-click
-multi-select, and focus after a delete in `unv-keyboard-ui`; wording in
+multi-select, and focus after a delete in `unv-ui-keyboard`; wording in
 `better-writing`. The general craft rules are in
 `unv-design`. Code for each pattern below is in
 [references/patterns.md](references/patterns.md).
@@ -72,7 +72,7 @@ multi-select, and focus after a delete in `unv-keyboard-ui`; wording in
   amount"); `aria-label` is prohibited on a plain `span`.
 - When the kind of missing matters, keep the kinds apart: not applicable,
   not known yet, hidden by permissions, failed to load (that last one is
-  `unv-async-ui`'s).
+  `unv-ui-async`'s).
 - Leave missing values out of totals and averages, and say so: "Total of 18
   invoices, 2 drafts without an amount".
 - Use compact notation (`1.3M`, `1.2万`) only where a rough size is enough,
@@ -180,9 +180,9 @@ multi-select, and focus after a delete in `unv-keyboard-ui`; wording in
   region (`better-accessibility`).
 - "No rows match" is not "No data yet". The first names the active filters
   and offers to clear them; the second says how data gets here. A failed
-  load is a third state (`unv-async-ui`).
+  load is a third state (`unv-ui-async`).
 - Keep the current rows visible, marked as updating, while a new filter or
-  sort loads (`unv-async-ui`). Return to page 1 when the filter changes.
+  sort loads (`unv-ui-async`). Return to page 1 when the filter changes.
 - Say what search covers ("Search name and email"), and match the way the
   data is displayed, not only the way it is stored.
 
@@ -214,7 +214,7 @@ multi-select, and focus after a delete in `unv-keyboard-ui`; wording in
 - A bulk bar appears with the selection. It names the count and scope,
   labels each action with the count ("Delete 3 invoices"), offers Clear, and
   covers neither the rows nor the pagination.
-- Bulk actions that can be reversed run at once and offer Undo (`unv-async-ui`).
+- Bulk actions that can be reversed run at once and offer Undo (`unv-ui-async`).
   Irreversible ones confirm with the count and the scope: "Delete 1,284
   invoices matching 'Overdue'?", with the button labelled the same way.
 - Report partial results per row: "1,280 deleted. 4 couldn't be deleted
@@ -293,7 +293,7 @@ multi-select, and focus after a delete in `unv-keyboard-ui`; wording in
   back to cell navigation.
 - While the save is pending, only that cell shows it. On failure the cell
   keeps the user's value, marked, with a retry; it never reverts silently
-  (`unv-async-ui`).
+  (`unv-ui-async`).
 - Validation messages sit at the cell and are tied to the input with
   `aria-describedby` (`better-accessibility`).
 - Don't re-sort or re-filter the row away while it is being edited; update
@@ -353,7 +353,7 @@ multi-select, and focus after a delete in `unv-keyboard-ui`; wording in
   a UTF-8 CSV correctly by default only with a BOM, which matters for any
   non-ASCII text.
 - Large exports run as a server job with progress and a notification
-  (`unv-async-ui`).
+  (`unv-ui-async`).
 - Put a totals row in `<tfoot>`, after `<tbody>`, with `<th scope="row">`.
   Label what it totals: this page, the filtered set, or everything. Compute
   totals for the whole set on the server, not by summing the loaded page,

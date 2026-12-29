@@ -1,4 +1,0 @@
-interface:
-  display_name: "Keyboard UI"
-  short_description: "Design shortcuts, command palettes, list navigation, and focus"
-  default_prompt: "Use $unv-keyboard-ui to map this interface's frequent actions and design or review its keyboard shortcuts, command palette, list navigation, selection, and focus handling."
