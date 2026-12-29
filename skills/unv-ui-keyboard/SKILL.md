@@ -20,8 +20,7 @@ Where they are installed, other skills own the details this one points to:
 basic keyboard reachability, focus rings, each widget's APG keyboard model,
 dialog focus traps, and focus on route change in `better-accessibility`; no
 animation on keyboard-triggered actions in `emil-design-eng`; undo toasts and
-what an action shows while it waits in `unv-ui-async`; select-all across pages,
-bulk bars, and keyboard models for tables in `unv-data-tables`; IME handling for
+what an action shows while it waits in `unv-ui-async`; IME handling for
 Japanese text fields in `unv-ui-japanese`. The general craft rules are in
 `unv-design`. Code for each pattern below is in
 [references/patterns.md](references/patterns.md).

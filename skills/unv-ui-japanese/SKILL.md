@@ -23,8 +23,8 @@ Where they are installed, other skills own the details this one points to:
 Japanese copy and prose in `unv-writing`; the type scale, measure, and
 font loading in general in `better-typography`; labels, errors, and focus in
 `better-accessibility`; debouncing and last-request-wins for search in
-`unv-ui-async`; keyboard shortcuts in `unv-ui-keyboard`; tables and number columns
-in `unv-data-tables`. The general craft rules are in `unv-design`. For
+`unv-ui-async`; keyboard shortcuts in `unv-ui-keyboard`.
+The general craft rules are in `unv-design`. For
 Japanese text, the values below replace the Latin defaults those skills
 give, such as headings at line-height 1.1, negative letter-spacing on
 headings, and a measure in `ch`. Code for each rule is in

@@ -13,8 +13,6 @@
   between groups.
 - Alignment to a grid; avoid optical misalignment. Respect max line lengths
   (~60-75ch for body text).
-- Use `unv-data-tables` for tables and other dense data views: column alignment,
-  sorting, selection and bulk actions, and large row counts.
 
 ## Typography
 

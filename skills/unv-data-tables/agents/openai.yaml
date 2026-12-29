@@ -1,4 +1,0 @@
-interface:
-  display_name: "Data Tables"
-  short_description: "Design and review tables, sorting, selection, and bulk actions"
-  default_prompt: "Use $unv-data-tables to design or review this table's columns, values, sorting, filtering, selection, bulk actions, and volume handling, and check that every number and action is true to the rows the user means."

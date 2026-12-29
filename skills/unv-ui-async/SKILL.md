@@ -20,7 +20,7 @@ Where they are installed, other skills own the details this one points to:
 copy wording in `better-writing`, ARIA patterns in `better-accessibility`,
 easing and duration in `emil-design-eng` and `better-ui`, rendering one
 component in every static state in `break`, Cmd/Ctrl+Z and where focus goes
-after a delete in `unv-ui-keyboard`, bulk actions on table rows in `unv-data-tables`,
+after a delete in `unv-ui-keyboard`, and
 search and submit while an IME is still converting in `unv-ui-japanese`. The
 general craft rules are in `unv-design`. Code for each pattern below
 is in [references/patterns.md](references/patterns.md).

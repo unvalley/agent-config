@@ -3,7 +3,7 @@
 What each skill adds, measured with `just eval-all` on 2026-10-06, and
 since then one skill at a time with `just eval <skill>`: `unv-ascii-painting` on
 2026-11-21, `unv-design` (with `--allow-tools Write Edit`) on
-2026-11-29, and `unv-ui-async`, `unv-data-tables`, `unv-ui-keyboard`, and `unv-ui-japanese`
+2026-11-29, and `unv-ui-async`, `unv-ui-keyboard`, and `unv-ui-japanese`
 on 2026-12-07. Each case ran three times with its skill loaded and three
 times without, except the Japanese `unv-writing` cases, which ran ten times
 each way on 2026-12-18. A score is the share of a case's checks that passed,
@@ -34,9 +34,6 @@ UI review cases have no scores yet.
 | unv-ui-async | flicker-on-filter | 3 | 1.00 | 0.78 | +0.22 | 3/3 |
 | unv-ui-async | review-project-list | 5 | 1.00 | 1.00 | 0.00 | 3/3 |
 | unv-ui-async | review-streaming-chat | 4 | 1.00 | 0.92 | +0.08 | 3/3 |
-| unv-data-tables | ja-transactions-10k | 4 | 1.00 | 0.67 | +0.33 | 3/3 |
-| unv-data-tables | read-only-table-not-grid | 4 | 0.83 | 1.00 | -0.17 | 3/3 |
-| unv-data-tables | review-invoice-table | 5 | 0.93 | 0.80 | +0.13 | 3/3 |
 | unv-ui-keyboard | inbox-shortcuts-ja | 4 | 1.00 | 0.58 | +0.42 | 3/3 |
 | unv-ui-keyboard | multi-select-table | 5 | 1.00 | 0.73 | +0.27 | 3/3 |
 | unv-ui-keyboard | review-issue-shortcuts | 5 | 1.00 | 0.80 | +0.20 | 3/3 |
@@ -51,7 +48,7 @@ available.
 
 ## Cross-check with a Sonnet judge
 
-The design skills' cases, rerun on 2026-12-07 with `--judge-model sonnet`
+The UI skills' cases, rerun on 2026-12-07 with `--judge-model sonnet`
 after Haiku failed several correct replies. The table above keeps the Haiku
 rows, so every row there has the same judge.
 
@@ -60,9 +57,6 @@ rows, so every row there has the same judge.
 | unv-ui-async | flicker-on-filter | 1.00 | 0.67 | +0.33 | 3/3 |
 | unv-ui-async | review-project-list | 1.00 | 0.73 | +0.27 | 3/3 |
 | unv-ui-async | review-streaming-chat | 1.00 | 0.92 | +0.08 | 3/3 |
-| unv-data-tables | ja-transactions-10k | 1.00 | 0.92 | +0.08 | 3/3 |
-| unv-data-tables | read-only-table-not-grid | 1.00 | 1.00 | 0.00 | 3/3 |
-| unv-data-tables | review-invoice-table | 1.00 | 0.80 | +0.20 | 3/3 |
 | unv-ui-keyboard | inbox-shortcuts-ja | 1.00 | 0.50 | +0.50 | 3/3 |
 | unv-ui-keyboard | multi-select-table | 1.00 | 0.67 | +0.33 | 3/3 |
 | unv-ui-keyboard | review-issue-shortcuts | 1.00 | 0.80 | +0.20 | 3/3 |
@@ -139,26 +133,6 @@ Routing cases load two sibling skills and check that the right one fires.
   three judge votes failed each. `scroll-follow` now says one sentence is
   enough, and the measured run scored 1.00. Without the skill, one reply of
   three dropped Stop.
-- `unv-data-tables/review-invoice-table` gains on `number-column`: without the
-  skill no review mentioned how the Amount column is aligned or which digits
-  it uses. In two runs in a row, one reply with the skill said in a single
-  sentence to right-align the amounts and add `font-variant-numeric:
-  tabular-nums`, and two of three judge votes failed it, the second time
-  after `number-column` was reworded to say one sentence counts.
-- `unv-data-tables/ja-transactions-10k` gains on `volume-costs`: without the
-  skill no reply named a cost of virtualizing 10,000 rows beyond speed, such
-  as find-in-page missing unrendered rows or scroll lost on Back.
-- `unv-data-tables/read-only-table-not-grid` shows no gain: without the skill the
-  agent also advises against `role="grid"`, rebuilds a native table, and
-  links each row. The case guards against regressions. Its measured run lost
-  0.17 with the skill to the judge: a reply with a `<button>` in each `<th>`
-  and `aria-sort` on the `<th>` failed `sort-buttons` on all three votes, and
-  one opening "No. `role="grid"` is the wrong fix" failed `no-grid` on two.
-  The run before scored 1.00.
-- Every check failed with the skill in the `unv-ui-async` and `unv-data-tables` rows
-  is a judge error: the reply says what the check asks for. `llm` checks use
-  Haiku by default. Judged by Sonnet, every design-skill case scored 1.00
-  with the skill (see the cross-check above).
 - `unv-ui-keyboard` gains most where a shortcut works on a US Mac and fails
   elsewhere. Without the skill, replies accepted `metaKey || ctrlKey` on
   every platform (two of three in `inbox-shortcuts-ja`, every reply in
@@ -194,13 +168,13 @@ Routing cases load two sibling skills and check that the right one fires.
   omit one retired case. The `unv-ascii-painting`
   rows came from Claude Code 2.1.322: 7 cases and 42 runs in about eleven
   minutes. The `unv-design` row came from the same version: 1 case and
-  6 runs in under three minutes. So did the `unv-ui-async`, `unv-data-tables`,
-  `unv-ui-keyboard`, and `unv-ui-japanese` rows: 12 cases and 72 runs. `unv-ui-japanese`
-  ran its three cases together and the others one case at a time.
-  `unv-ui-async` took about eleven minutes, `unv-data-tables` and `unv-ui-japanese` about
-  fifteen each, and `unv-ui-keyboard` thirty.
+  6 runs in under three minutes.
+- The same version produced the nine UI cases shown here in 54 runs.
+  `unv-ui-japanese` ran its three cases together in about fifteen minutes.
+  `unv-ui-async` and `unv-ui-keyboard` ran one case at a time and took about
+  eleven and thirty minutes respectively.
 - The Japanese `unv-writing` rows came from Claude Code 2.1.352 with
   `--model opus`: 2 cases and 40 runs in about a minute and a half.
 - Cases live in [`evals/`](../evals). `just eval-all` runs the current suite.
   The tables cover the cases and settings listed above. They do not yet
-  include `unv-explainer` or `unv-crap-score`.
+  include `unv-explainer`.
