@@ -20,8 +20,9 @@ unfamiliar concepts against primary sources and cite them.
 ## Plan the article
 
 - Write in the user's language. Use `unv-writing` for Japanese or English
-  when available. Title the page with the subject and give one line of
-  context, dated for time-sensitive claims.
+  when available. Title the page with the subject and go straight to the
+  text, with no line under the title about the kind of page or its figures.
+  Date time-sensitive claims where they are made.
 - Answer the question immediately. Introduce terms through familiar examples.
   Explain what to look for before the first figure and place it early.
 - Organize around short questions, typically three to six `h2` sections.

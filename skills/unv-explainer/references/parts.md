@@ -14,15 +14,15 @@ drawing these cannot make, in a `<style>` before that figure.
 
 ## Text
 
-The content starts with the header. The grey line places the page: what kind
-of explanation it is, and the source with its version or date. A source
-without a URL is named by its file or title, without a link.
+The content starts with the header, which holds the title and nothing else.
+The text names the source, with its version or date, where it first draws on
+it. A source without a URL is named by its file or title, without a link.
 
 ```html
 <header>
   <h1>TCPの輻輳制御</h1>
-  <p>文書の解説 · <a href="https://www.rfc-editor.org/rfc/rfc5681">RFC 5681</a>（2009年9月）</p>
 </header>
+<p>TCPは、網が混んでくると送る量を自分で減らします。このページは、その決まりを定めた<a href="https://www.rfc-editor.org/rfc/rfc5681">RFC 5681</a>（2009年9月）を解説します。</p>
 ```
 
 `h2` names a section and draws its own hairline; give it an `id` if something
