@@ -35,10 +35,13 @@ This repository's own skills can also be installed elsewhere:
 
 ```sh
 npx skills add unvalley/agent-config
-gh skill install unvalley/agent-config/skills/design-principles
+gh skill install unvalley/agent-config/skills/unv-design-principles
 ```
 
 ## Authoring a skill
+
+Prefix each skill name with `unv-`, as in `unv-design-principles`. Use the
+full name for `<name>` below.
 
 1. Create `skills/<name>/SKILL.md` with `name` and `description` frontmatter.
 2. Add `agents/openai.yaml` with `display_name`, `short_description`, and a
@@ -62,7 +65,7 @@ Skills are evaluated with Claude Code's `claude plugin eval`. A case lives in
   run. The recipes pass `--scaffold` for that.
 
 ```sh
-just eval git-commits   # one skill
+just eval unv-git-commits   # one skill
 just eval-all           # every skill
 ```
 

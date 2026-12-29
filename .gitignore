@@ -8,6 +8,6 @@
 /.agents/
 /skills-lock.json
 
-# ascii-painting: sharp may be installed beside the scripts.
-/skills/ascii-painting/scripts/node_modules/
-/skills/ascii-painting/scripts/package-lock.json
+# unv-ascii-painting: sharp may be installed beside the scripts.
+/skills/unv-ascii-painting/scripts/node_modules/
+/skills/unv-ascii-painting/scripts/package-lock.json

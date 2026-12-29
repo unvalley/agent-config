@@ -41,11 +41,11 @@ status target="all":
 uninstall target="all":
     {{cli}} uninstall -t {{target}}
 
-# Validate a skill against the agentskills.io spec, e.g. `just validate rust-principles`.
+# Validate a skill against the agentskills.io spec, e.g. `just validate unv-rust-principles`.
 validate skill:
     npx skills-ref validate ./skills/{{skill}}
 
-# Run one skill's evals with and without the skill, e.g. `just eval git-commits --runs 1`.
+# Run one skill's evals with and without the skill, e.g. `just eval unv-git-commits --runs 1`.
 eval skill *args:
     claude plugin eval . --no-publish --scaffold --case '{{skill}}/*' {{args}}
 
