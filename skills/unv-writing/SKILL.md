@@ -1,55 +1,33 @@
 ---
 name: unv-writing
-description: Draft Japanese prose from notes and rewrite or copyedit Japanese and English prose. Use for blog posts, essays, documentation, product copy, personal writing, or fiction when the user asks to polish, simplify, tighten, remove formulaic phrasing, or match a writing sample. Preserve the author's voice, claims, citations, links, and structure. For commit messages use unv-git-commits first. For PR titles and descriptions use unv-github-pull-request first.
+description: Draft Japanese prose from notes or rewrite and copyedit Japanese and English text. Use to tighten writing, remove boilerplate, match a voice, or polish bilingual copy while preserving facts and formatting.
 ---
 
 # Writing
 
-## Choose the language and task
+Follow the user's brief, supplied examples, and the source's voice, in that
+order. Keep each passage in its original language unless asked to translate.
+Read the relevant guide, or both for bilingual copy.
 
-Follow the requested output language. Otherwise keep the language of each
-passage, even if the instructions are in another language. For bilingual
-copy, edit each version in place. Translate only when asked.
+- [Japanese](references/japanese.md) covers drafting, editing, and the
+  default style of unvalley.me/blog.
+- [English](references/english.md) covers genre, rhythm, and copyediting.
 
-Read the guide for the prose you are writing or editing.
+For commit or PR copy, establish the changes with `unv-git-commits` or
+`unv-github-pull-request` before editing.
 
-- [Japanese](references/japanese.md) covers drafting from notes, editing,
-  and the default style of unvalley.me/blog.
-- [English](references/english.md) covers rewriting and copyediting,
-  including genre, rhythm, punctuation, and fiction.
+## Edit and check
 
-Follow explicit instructions first, then supplied samples and style guides,
-then the source's genre, audience, terminology, and voice. Use the language
-guide's defaults only for choices those leave open.
+- Make the smallest useful copyedit. Reorganize for a rewrite when it helps.
+  Keep concrete details, judgments, humor, and deliberate hesitation. Cut
+  empty praise and conclusions without inventing a replacement lesson.
+- Compare with the source for names, numbers, dates, quotations, citations,
+  links, terminology, attribution, uncertainty, scope, chronology, negation,
+  and causality. Flag conflicting facts across languages instead of guessing.
+- Never invent facts, motives, sources, or implementation details. When
+  asked to verify, distinguish evidence, interpretation, and open questions.
+- Preserve frontmatter, markup, code, tables, identifiers, and link targets.
+  Change headings, lists, or link text only as requested.
 
-For commit messages, ground the content in the staged diff with
-`unv-git-commits`. For PR titles and descriptions, use
-`unv-github-pull-request` to establish the changes and template first.
-
-## Edit to the requested depth
-
-- For a copyedit, fix grammar, ambiguity, redundancy, and flow with the
-  smallest useful changes. For a rewrite, reorganize where it helps.
-- Preserve names, numbers, dates, quotations, citations, links, and
-  technical terms. Keep the scope, strength, source, chronology, causality,
-  and negation of every claim. Separate observations, opinions, and guesses.
-- Keep the author's concrete details, humor, deliberate hesitation, and
-  judgments. Cut empty praise, stock introductions, and conclusions that
-  add nothing. Do not invent a lesson to replace a deleted sentence.
-- Never invent facts, sources, motives, or implementation details. Check
-  claims when asked to verify them. Distinguish verified facts from
-  interpretation and unresolved questions.
-- In Markdown, HTML, or MDX, preserve frontmatter, code, tables, structural
-  markup, identifiers, and link targets. Change headings, list structure,
-  and link text only as the brief requires.
-
-## Check and deliver
-
-Compare the result with the original or notes for missing claims, changed
-qualifiers, invented details, broken links, and formatting changes. In
-bilingual material, check shared facts across both versions without silently
-resolving differences in the sources.
-
-For pasted prose, return only the revised text unless the user requests
-commentary or alternatives. For a file edit, report the path, scope, and
-checks without pasting the entire file unless requested.
+Return only the revised text for pasted prose unless asked for commentary.
+For file edits, report the path, scope, and checks unless asked for the full text.
