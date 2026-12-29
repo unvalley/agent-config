@@ -1,0 +1,4 @@
+interface:
+  display_name: "CRAP Score"
+  short_description: "Find complex, under-tested functions that are risky to change"
+  default_prompt: "Use $unv-crap-score to measure CRAP scores here and report the functions that are riskiest to change."
