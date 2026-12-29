@@ -41,7 +41,6 @@ measured before the rename.
 | unv-japanese-ui | review-signup-form | 6 | 1.00 | 1.00 | 0.00 | 3/3 |
 | unv-japanese-writing | copyedit-preserves-claims | 6 | 1.00 | 0.60 | +0.40 | 10/10 |
 | unv-japanese-writing | keeps-author-judgement | 4 | 1.00 | 0.78 | +0.22 | 10/10 |
-| unv-typescript-principles | review-async-and-boundary | 4 | 1.00 | 1.00 | 0.00 | 3/3 |
 
 "Fired" counts the runs in which the agent invoked the skill when it was
 available.
@@ -181,17 +180,15 @@ Routing cases load two sibling skills and check that the right one fires.
 - `unv-japanese-ui` gains least of the design skills: the agent already knows
   most Japanese typography and IME handling, so its three cases mostly guard
   against regressions.
-- `unv-typescript-principles` shows no gain: the agent finds all three defects
-  without the skill, so this case only guards against regressions.
 - These skills have no cases yet: `unv-design-principles`, `unv-git-ghq`,
-  `unv-github-fix-ci`, `unv-local-first-filesystem`, `unv-release-engineering`,
-  `unv-rust-principles`, and `unv-swift-principles`.
+  `unv-local-first-filesystem`, and `unv-release-engineering`.
 
 ## Setup
 
 - Claude Code 2.1.289 running `claude plugin eval` with the Opus model
   (`opus[1m]`); `llm` checks use the default judge model, Haiku.
-- 9 cases and 54 runs, finished in about three minutes. The `unv-ascii-painting`
+- The original 9 cases and 54 runs took about three minutes. The tables
+  omit one retired case. The `unv-ascii-painting`
   rows came from Claude Code 2.1.322: 7 cases and 42 runs in about eleven
   minutes. The `unv-design-reference` row came from the same version: 1 case and
   6 runs in under three minutes. So did the `unv-async-ui`, `unv-data-tables`,

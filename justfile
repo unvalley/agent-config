@@ -41,7 +41,7 @@ status target="all":
 uninstall target="all":
     {{cli}} uninstall -t {{target}}
 
-# Validate a skill against the agentskills.io spec, e.g. `just validate unv-rust-principles`.
+# Validate a skill against the agentskills.io spec, e.g. `just validate unv-git-commits`.
 validate skill:
     npx skills-ref validate ./skills/{{skill}}
 
