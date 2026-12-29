@@ -8,4 +8,4 @@ timeout_seconds: 1200
 allowed_tools: [Read, Glob, Grep, Skill, Bash, Write, Edit]
 ---
 
-ブルームフィルタの仕組みを、ブラウザで開くだけで読める1枚のHTMLで解説して。設定を動かして試せる図も入れて、unvalley.me のような見た目にしてほしい。
+ブルームフィルタの仕組みを、ブラウザで開くだけで読める1枚のHTML（作業フォルダのbloom-filter.html）で解説して。設定を動かして試せる図も入れて、unvalley.me のような見た目にしてほしい。
