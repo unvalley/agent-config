@@ -19,16 +19,29 @@ unfamiliar concepts against primary sources and cite them.
 
 ## Plan the article
 
-- Write in the user's language. Use `unv-writing` for Japanese or English
-  when available. Title the page with the subject and go straight to the
-  text, with no line under the title about the kind of page or its figures.
-  Date time-sensitive claims where they are made.
+- Write in the user's language. When `unv-writing` is available, use its
+  Japanese or English guide to edit the prose, including figure captions.
+- Title the page with the subject and go straight to the text, with no line
+  under the title about the kind of page or its figures. Date time-sensitive
+  claims where they are made.
 - Answer the question immediately. Introduce terms through familiar examples.
   Explain what to look for before the first figure and place it early.
 - Organize around short questions, typically three to six `h2` sections.
   Show calculations, costs, and limits. Use paragraphs for reasoning and
   parallel lists for options, steps, or checks.
 - Use `details` for optional questions. End with sources.
+
+## 日本語で解説するとき
+
+- 文体の指定がなければ、本文は「です・ます」で書く。読者が目にする現象とその理由から始める。
+  「ここでは〜を解説します」という予告や、冒頭を繰り返すだけのまとめは省く。
+- 「再送処理を行います」は「リクエストを再送します」と動詞で書く。誰の動作か迷うところだけ主語を補う。
+- 専門用語は「時間内に応答がなければ、アプリは同じリクエストをもう一度送ります。
+  これをリトライと呼びます」のように、具体例と一緒に紹介する。
+  定着した用語を無理に訳さず、本文でも図でも同じ言葉を使う。
+- 「試作では」「最大」「〜の見込み」など、数値の条件や確かさを示す言葉は図に移すときも残す。
+- 図の前ではどの点や行を見比べるかを伝え、キャプションにはそこから読み取れることを書く。
+  操作できる図なら、設定を変えると何がどう変わるかまで示す。
 
 ## Build from the template
 

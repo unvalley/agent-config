@@ -22,7 +22,7 @@ it. A source without a URL is named by its file or title, without a link.
 <header>
   <h1>TCPの輻輳制御</h1>
 </header>
-<p>TCPは、網が混んでくると送る量を自分で減らします。このページは、その決まりを定めた<a href="https://www.rfc-editor.org/rfc/rfc5681">RFC 5681</a>（2009年9月）を解説します。</p>
+<p>ネットワークが混雑すると、TCPの送信側は一度に送るデータの量を減らします。この仕組みを輻輳制御と呼びます。<a href="https://www.rfc-editor.org/rfc/rfc5681">RFC 5681</a>（2009年9月）は、送信量をいつ、どれだけ増減させるかを定めています。</p>
 ```
 
 `h2` names a section and draws its own hairline; give it an `id` if something
@@ -33,7 +33,7 @@ links to it.
 A formula, a definition quoted from the source, or the question set:
 
 ```html
-<blockquote><p>送ってよい量 = min(cwnd, rwnd)</p></blockquote>
+<blockquote><p>確認応答を待たずに送れるデータ量の上限 = min(cwnd, rwnd)</p></blockquote>
 ```
 
 Code. `<mark>` is for the part the text talks about, `<i>` for a comment;
@@ -41,7 +41,8 @@ there is no other highlighting. Escape `<`, `>` and `&`.
 
 ```html
 <pre><code>if (acked) {
-  <mark>cwnd += mss;</mark> <i>// 1往復で2倍になる</i>
+  <i>// 輻輳ウィンドウを1セグメント分広げる</i>
+  <mark>cwnd += mss;</mark>
 }</code></pre>
 ```
 
@@ -51,31 +52,31 @@ On a phone each row becomes a block with the headings beside the cells.
 ```html
 <table>
   <thead>
-    <tr><td></td><th scope="col">増え方</th><th scope="col">終わるとき</th></tr>
+    <tr><td></td><th scope="col">輻輳ウィンドウの増え方</th><th scope="col">終了条件</th></tr>
   </thead>
   <tbody>
     <tr>
       <th scope="row">スロースタート</th>
-      <td>1往復ごとに2倍</td>
-      <td>しきい値に届くか、パケットが失われたとき</td>
+      <td>1往復で約2倍</td>
+      <td>しきい値に達するか、パケットの損失を検知する</td>
     </tr>
     <tr>
       <th scope="row">輻輳回避</th>
-      <td>1往復ごとに1つ</td>
-      <td>パケットが失われたとき</td>
+      <td>1往復で約1セグメント分</td>
+      <td>パケットの損失を検知する</td>
     </tr>
   </tbody>
 </table>
 ```
 
-Conditions, cases, options or things to check, a sentence each. Items that
-have a name start with it in `strong`; steps in order are an `ol`.
+Conditions, cases, options or things to check, a sentence each. Wrap each
+condition's name in `strong`. Use an `ol` for steps in order.
 
 ```html
-<p>送る量を減らすのは、次のどちらかが起きたときです。</p>
+<p>送信側は、次のどちらかをきっかけに送信量を減らします。</p>
 <ul>
-  <li><strong>タイムアウト</strong>：確認応答が時間内に届かない。</li>
-  <li><strong>重複した確認応答</strong>：同じ番号の応答が3つ続けて届く。</li>
+  <li>確認応答が時間内に届かず、<strong>タイムアウト</strong>する。</li>
+  <li>同じ番号の<strong>重複確認応答</strong>が3回続けて届く。</li>
 </ul>
 ```
 
@@ -84,8 +85,8 @@ contains.
 
 ```html
 <ul class="rows">
-  <li><span>cwnd</span><span>送る側が、網の混み具合から決める上限</span></li>
-  <li><span>rwnd</span><span>受ける側が知らせてくる、空きの大きさ</span></li>
+  <li><span>cwnd</span><span>送信側がネットワークの混雑に応じて決める上限</span></li>
+  <li><span>rwnd</span><span>受信側がバッファの空きに応じて送信側に伝える上限</span></li>
 </ul>
 ```
 
@@ -94,9 +95,9 @@ interrupt the text:
 
 ```html
 <details>
-  <summary>パケットが失われていないのに遅くなるのはなぜですか</summary>
+  <summary>パケットが届いているのに、なぜ転送が遅くなるのですか？</summary>
   <div class="answer">
-    <p>受ける側の空きが先に尽きることがあります。</p>
+    <p>受信側のバッファに空きがなくなると、送信側は空きができるまで待ちます。</p>
   </div>
 </details>
 ```
@@ -108,7 +109,7 @@ A sum or a term with a space in it, such as `6.4 ÷ 0.5 = 12.8` or
 A note. In Japanese it starts with ※.
 
 ```html
-<p class="note">※ 図の数値は、説明のために作ったものです。</p>
+<p class="note">※ 図では説明のために仮の数値を使っています。</p>
 ```
 
 ## Figure
@@ -120,15 +121,15 @@ or two lines. Leave out `.strip` when nothing can be changed.
 <figure>
   <div class="surface">
     <div class="stage">
-      <p class="label">1往復ごとに送れる量</p>
+      <p class="label">1往復ごとに送れるパケット数</p>
       <!-- lanes, bars, cells, flow or an SVG -->
       <dl class="stats">
-        <div><dt>送れる量</dt><dd>16個</dd></div>
+        <div><dt>送信できる数</dt><dd>16個</dd></div>
         <div><dt>失われた数</dt><dd class="bad">1個</dd></div>
       </dl>
     </div>
   </div>
-  <figcaption>しきい値までは倍々に増え、そのあとは1つずつ増えます。</figcaption>
+  <figcaption>この例では、送れるパケット数はしきい値まで1往復ごとに倍になり、その後は1個ずつ増えます。</figcaption>
 </figure>
 ```
 
@@ -140,7 +141,7 @@ page as a data URI.
 ```html
 <figure>
   <img src="data:image/png;base64,…" alt="送信側と受信側の間を、パケットと確認応答が行き来する図">
-  <figcaption>RFC 5681の状態遷移。</figcaption>
+  <figcaption>送信側がパケットを送ると、受信側は確認応答を返します。</figcaption>
 </figure>
 ```
 
@@ -177,7 +178,7 @@ says so in its row's name, and may take `mark` when the rest are measured.
 <ul class="bars">
   <li><span>メモリから読む</span><i style="--v: 0.025"></i><b>0.25 ms</b></li>
   <li><span>SSDから読む</span><i style="--v: 0.1"></i><b>1 ms</b></li>
-  <li><span>回線から読む</span><i class="mark" style="--v: 1"></i><b>10 ms</b></li>
+  <li><span>ネットワーク経由で読む</span><i class="mark" style="--v: 1"></i><b>10 ms</b></li>
 </ul>
 ```
 
@@ -195,9 +196,9 @@ says so in its row's name, and may take `mark` when the rest are measured.
 
 ```html
 <ol class="flow">
-  <li><b>ブラウザ</b>名前を引き、接続する</li>
-  <li class="mark"><b>CDN</b>写しがあれば、ここで返す</li>
-  <li><b>サーバー</b>なければ作って返す</li>
+  <li><b>ブラウザ</b>画像をリクエストする</li>
+  <li class="mark"><b>CDN</b>キャッシュに画像がなければサーバーに問い合わせる</li>
+  <li><b>サーバー</b>CDNに画像を返す</li>
 </ol>
 ```
 
@@ -239,17 +240,17 @@ inputs, so the script reads `value` and `checked` and listens to `input`.
 ```html
 <div class="strip">
   <label class="slider">
-    <span>往復の時間 <output>100 ms</output></span>
+    <span>往復時間 <output>100 ms</output></span>
     <input type="range" min="10" max="300" step="10" value="100">
   </label>
   <fieldset class="choice">
-    <legend>失われたとき</legend>
+    <legend>パケット損失後の輻輳ウィンドウ</legend>
     <div>
       <label><input type="radio" name="loss" value="half" checked>半分にする</label>
-      <label><input type="radio" name="loss" value="one">1に戻す</label>
+      <label><input type="radio" name="loss" value="one">1セグメントに戻す</label>
     </div>
   </fieldset>
-  <label class="switch"><input type="checkbox" role="switch">1つ失う</label>
+  <label class="switch"><input type="checkbox" role="switch">パケットを1個失う</label>
   <button class="action" type="button">最初から</button>
 </div>
 ```

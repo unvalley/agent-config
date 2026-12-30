@@ -2,14 +2,16 @@
   <h1>デバウンスとスロットル</h1>
 </header>
 
-<p>文字の入力やスクロールは、短い間に何度も起きます。そのたびに検索や保存を走らせると、ほとんどが無駄になります。デバウンスとスロットルは、どちらもその回数を減らす方法です。違うのは、いつ動くかです。</p>
+<p>検索欄に1文字入力するたびに検索すると、5文字打つだけでサーバーに5回問い合わせます。入力が途切れるまで待って、まとめて1回だけ検索するのがデバウンスです。</p>
 
-<p>デバウンスは、出来事が止むのを待ち、止んでから1回だけ動きます。スロットルは、続いている間も一定の間隔で動きます。下の図は、同じ11回の入力を両方に渡した結果です。</p>
+<p>入力の途中でも検索候補を更新したいときは、スロットルが使えます。最初の1文字ですぐに検索し、その後も入力が続く間は、一定の間隔を空けて検索します。</p>
+
+<p>図の上段の点は文字を打った時刻を、下の2段の点は検索を始めた時刻を示します。各段の左端の点を見比べると、最初の検索までの待ち時間がわかります。</p>
 
 <figure id="calls">
   <div class="surface">
     <div class="stage">
-      <p class="label">11回の入力で、処理が何回動くか</p>
+      <p class="label">11文字を打つと何回検索するか</p>
       <div class="lanes">
         <div><span>入力</span><div class="track" data-row="inputs"></div></div>
         <div><span>デバウンス</span><div class="track" data-row="debounce"></div></div>
@@ -17,10 +19,9 @@
         <div class="axis" aria-hidden="true"><span></span><div class="track"><span style="--x: 0">0秒</span><span style="--x: 0.3333">1秒</span><span style="--x: 0.6667">2秒</span><span style="--x: 1">3秒</span></div></div>
       </div>
       <dl class="stats">
-        <div><dt>そのまま動かす</dt><dd>11回</dd></div>
+        <div><dt>毎回検索</dt><dd>11回</dd></div>
         <div><dt>デバウンス</dt><dd data-value="debounce"></dd></div>
         <div><dt>スロットル</dt><dd data-value="throttle"></dd></div>
-        <div><dt>最後の入力から結果まで</dt><dd data-value="delay"></dd></div>
       </dl>
     </div>
     <div class="strip">
@@ -33,61 +34,65 @@
   <figcaption aria-live="polite"></figcaption>
 </figure>
 
-<h2>試すこと</h2>
+<h2>待ち時間を変えるとどうなるか</h2>
 
 <ol>
-  <li>待ち時間を100ミリ秒まで縮める。どちらも11回になり、何も減らない。1文字ごとの間隔のほうが長く、毎回「止んだ」とみなされるため。</li>
-  <li>700ミリ秒まで延ばす。デバウンスは最後の1回だけになる。その代わり、入力が終わってから結果が出るまでも700ミリ秒かかる。</li>
+  <li>待ち時間を100ミリ秒にしてみてください。次の文字を打つ前に待ち時間が過ぎるので、どちらも11回検索します。</li>
+  <li>700ミリ秒に延ばすと、スロットルでは4回検索します。デバウンスでは、最後の文字を打ってから700ミリ秒後に1回だけ検索します。</li>
 </ol>
 
 <h2>どちらを使うか</h2>
 
-<p>途中の結果が要るかどうかで決まります。</p>
+<p>操作の途中でも画面を更新したいかどうかで使い分けます。</p>
 
 <table>
   <thead>
-    <tr><td></td><th scope="col">向いているとき</th><th scope="col">弱いところ</th></tr>
+    <tr><td></td><th scope="col">使いどころ</th><th scope="col">注意点</th></tr>
   </thead>
   <tbody>
     <tr>
       <th scope="row">デバウンス</th>
-      <td>最後の状態だけが要る。検索の候補、下書きの保存、ウィンドウの大きさが決まったあとの計算</td>
-      <td>出来事が止まないかぎり、一度も動かない</td>
+      <td>ウィンドウの大きさが決まったら、レイアウトを再計算する</td>
+      <td>大きさを変えている間は、レイアウトが更新されない</td>
     </tr>
     <tr>
       <th scope="row">スロットル</th>
-      <td>途中の状態も要る。スクロール位置の表示、ドラッグ中の描画、位置の送信</td>
-      <td>途中の値で動く回が、必ず混ざる</td>
+      <td>スクロール中も、記事をどこまで読んだかをバーで示す</td>
+      <td>更新の間隔が長いと、バーの動きがスクロールに遅れて見える</td>
     </tr>
   </tbody>
 </table>
 
-<h2>仕組み</h2>
+<h2>次の検索をいつ始めるか</h2>
 
-<p>デバウンスは、呼ばれるたびに前の予約を取り消し、予約を入れ直します。短い間隔で呼ばれているうちは、予約の時刻が先へずれ続けます。</p>
+<p>図の待ち時間を300ミリ秒に設定した場合を考えます。デバウンスでは、文字を打つたびにタイマーをセットし直します。1文字目から120ミリ秒後に2文字目を打つと、そこからまた300ミリ秒待ちます。</p>
 
 <pre><code>function debounce(run, wait) {
   let timer;
   return (...args) =&gt; {
-    <mark>clearTimeout(timer);</mark> <i>// 前の予約を取り消す</i>
-    timer = setTimeout(() =&gt; run(...args), wait);
+    <i>// 前のタイマーを取り消す</i>
+    <mark>clearTimeout(timer);</mark>
+    timer = setTimeout(
+      () =&gt; run(...args), wait
+    );
   };
 }</code></pre>
 
-<p>スロットルは、前に動いた時刻を覚えておき、待ち時間がたつまでは次を動かしません。図のスロットルは、最初の1回をすぐに動かし、待っている間に来た入力を、区切りの時刻に1回にまとめています。</p>
+<p>同じ設定でスロットルを使うと、1文字目を打った時点で検索が始まります。120ミリ秒後に2文字目を打っても、タイマーはそのままです。最初の検索から300ミリ秒後に、そこまでに入力した3文字で検索します。</p>
 
 <h2>見落としやすいこと</h2>
 
 <details>
-  <summary>自動保存をデバウンスだけにすると、何が困りますか</summary>
+  <summary>入力中も自動保存できますか？</summary>
   <div class="answer">
-    <p>休まずに書き続けている間は、一度も保存されません。その間にページが落ちると、書いた分がすべて消えます。「長くても10秒に1回は動かす」という上限を足すと、失うのは10秒分までになります。</p>
+    <p>デバウンスだけで自動保存すると、休まずに書き続けている間は保存されません。待ち時間に上限を設ければ、たとえば入力が続いていても10秒ごとに保存できます。</p>
   </div>
 </details>
 <details>
-  <summary>検索の候補が、前の文字のものに戻ることがあるのはなぜですか</summary>
+  <summary>検索候補が元に戻るのはなぜですか？</summary>
   <div class="answer">
-    <p>デバウンスが減らすのは送る回数で、返ってくる順番までは揃えません。先に送った検索があとから返ると、古い候補で上書きされます。新しく送るときに前の検索を取り消すか、最後に送ったもの以外の返事を捨てます。</p>
+    <p>「東京」に続けて「東京駅」を検索しても、「東京」の結果があとから届くことがあります。届いた順に画面を更新すると、「東京駅」の候補を表示したあとに「東京」の候補に戻ってしまいます。</p>
+    <p>デバウンスで検索の回数を減らしても、結果が届く順番までは保証できません。新しい検索を始めるときに前のリクエストを取り消すか、最後に送ったリクエストの結果だけを表示します。</p>
   </div>
 </details>
 
@@ -98,7 +103,7 @@
   <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Throttle">Throttle（MDN）</a></li>
 </ul>
 
-<p class="note">※ 図の入力の時刻は、説明のために作ったものです。</p>
+<p class="note">※ 図では、説明用に入力時刻を設定しています。</p>
 
 <script type="module">
   // The model: when each way runs, in milliseconds, for the same inputs.
@@ -141,12 +146,9 @@
     show("throttle", steady, "");
     say("debounce", `${settled.length}回`);
     say("throttle", `${steady.length}回`);
-    say("delay", `${wait} ms`);
     figure.querySelector("output").textContent = `${wait} ms`;
     caption.textContent =
-      settled.length === 1
-        ? "どの途切れよりも待ち時間が長いので、デバウンスは最後に1回だけ動きます。"
-        : `入力が${wait}ミリ秒より長く途切れるたびに、デバウンスは動きます。ここでは${settled.length}回です。`;
+      `スロットルは1文字目を打った瞬間に、デバウンスはその${settled[0]}ミリ秒後に検索を始めます。`;
   };
   slider.addEventListener("input", draw);
   draw();
